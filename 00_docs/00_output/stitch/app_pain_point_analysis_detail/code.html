@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AppGoldMiner - App Detail View</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "primary-light": "#fffaf0",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221c10",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d261a",
+                        "text-main": "#332d25",
+                        "text-muted": "#6b655b",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for the feed */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e5e7eb;
+            border-radius: 20px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 font-display min-h-screen">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 w-full z-40 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 h-16 flex items-center px-6 lg:px-12">
+<a class="flex items-center gap-2 text-text-muted hover:text-primary transition-colors text-sm font-medium group" href="#">
+<span class="material-icons-round text-lg group-hover:-translate-x-1 transition-transform">arrow_back</span>
+            Back to Search Results
+        </a>
+<div class="ml-auto flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-muted">
+<span class="material-icons-round">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs">AG</div>
+</div>
+</nav>
+<!-- Main Content Grid -->
+<main class="max-w-7xl mx-auto pt-24 pb-12 px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+<!-- Sticky Sidebar (App Identity) -->
+<aside class="lg:col-span-4 relative">
+<div class="sticky top-24 space-y-6">
+<!-- App Hero Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<div class="flex items-start justify-between mb-6">
+<img alt="Abstract app icon showing a stylized sleep moon shape" class="w-24 h-24 rounded-2xl shadow-md object-cover border-2 border-white dark:border-gray-700" data-alt="Abstract app icon showing a stylized sleep moon shape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtIk5GBDgamsiMGWpRxNISLDYQ-Gm-T90Fi1bt7Zct2MFvwBTdUJQqCJWeDWE8WHN8Y9cYksKVtIEuz_WGMmJF9fB-reTIp0t7dX5RKoXXukH1HfS9YwMvJ2PXkhmNyIdFInmEs5b2tWNBF8l_HFIf6vmXAwKHrcOGxdb23AhfmVWk4XCQu0MW6vYB6-BM6PnyNDmMuS7mo5X-kNohF8XuFBL1iJJq339gs3wIjwbigMDAeFf2JwS2n6uBAiOfCaa7jZc_mlWUnP0k"/>
+<span class="bg-gray-100 dark:bg-gray-800 text-xs font-semibold px-3 py-1 rounded-full text-text-muted">Health &amp; Fitness</span>
+</div>
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white leading-tight mb-1">SleepCycle Pro</h1>
+<a class="text-primary hover:underline text-sm font-medium mb-6 block" href="#">by SleepCo Inc.</a>
+<!-- Goldmine Status Banner -->
+<div class="bg-primary/10 border border-primary/20 rounded-lg p-4 mb-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons-round text-6xl text-primary transform rotate-12">diamond</span>
+</div>
+<div class="flex items-center gap-2 mb-1 text-primary font-bold">
+<span class="material-icons-round text-lg">bolt</span>
+                            Goldmine Detected
+                        </div>
+<p class="text-xs text-text-muted dark:text-gray-300 font-medium relative z-10">High Traffic (&gt;100k) but Low Satisfaction. Prime for disruption.</p>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+<div class="text-xs text-text-muted mb-1">Rating</div>
+<div class="flex items-center gap-1">
+<span class="text-xl font-bold text-danger">2.1</span>
+<span class="material-icons-round text-base text-primary">star</span>
+</div>
+<div class="text-[10px] text-gray-400">15k reviews</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+<div class="text-xs text-text-muted mb-1">Downloads</div>
+<div class="flex items-center gap-1">
+<span class="text-xl font-bold text-gray-900 dark:text-white">500k+</span>
+<span class="material-icons-round text-base text-green-500">trending_up</span>
+</div>
+<div class="text-[10px] text-gray-400">Since Jan 2023</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors shadow-sm shadow-primary/30 flex justify-center items-center gap-2">
+<span class="material-icons-round text-sm">add_task</span>
+                            Track App
+                        </button>
+<button class="p-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-500 transition-colors">
+<span class="material-icons-round">share</span>
+</button>
+</div>
+<div class="mt-6 pt-6 border-t border-gray-100 dark:border-gray-800 flex justify-center gap-6">
+<a class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#" title="App Store">
+<span class="material-icons-round text-2xl">apple</span>
+</a>
+<a class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#" title="Google Play">
+<span class="material-icons-round text-2xl">android</span>
+</a>
+<a class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#" title="Website">
+<span class="material-icons-round text-2xl">language</span>
+</a>
+</div>
+</div>
+<!-- Quick AI Summary Card (Optional Context) -->
+<div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-5 border border-indigo-100 dark:border-indigo-900/50">
+<h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200 mb-2 flex items-center gap-2">
+<span class="material-icons-round text-base">auto_awesome</span>
+                        AI Summary
+                    </h3>
+<p class="text-xs text-indigo-800 dark:text-indigo-300 leading-relaxed">
+                        Users frequently complain about <span class="font-semibold bg-white dark:bg-indigo-900 px-1 rounded">double billing</span> and <span class="font-semibold bg-white dark:bg-indigo-900 px-1 rounded">alarm failures</span> after the recent v4.0 update. The UI is generally praised, but core functionality is unstable.
+                    </p>
+</div>
+</div>
+</aside>
+<!-- Right Feed (Pain Point Analysis) -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- Feed Header -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-24 z-30 md:static">
+<div>
+<h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        Negative Reviews Feed
+                        <span class="bg-danger/10 text-danger text-xs px-2 py-0.5 rounded-full font-bold">1-2 Stars</span>
+</h2>
+<p class="text-sm text-text-muted mt-1">Showing 128 critical reviews from the last 30 days</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative group">
+<select class="appearance-none bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 text-sm rounded-lg py-2 pl-3 pr-8 focus:ring-2 focus:ring-primary focus:border-transparent outline-none cursor-pointer">
+<option>Most Recent</option>
+<option>Most Helpful</option>
+<option>Lowest Rating</option>
+</select>
+<span class="material-icons-round absolute right-2 top-2.5 text-gray-400 pointer-events-none text-base">expand_more</span>
+</div>
+<button class="bg-background-light dark:bg-background-dark hover:bg-gray-200 dark:hover:bg-gray-700 p-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-500 transition-colors">
+<span class="material-icons-round">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Review Cards List -->
+<div class="space-y-4">
+<!-- Review 1 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar of user John Doe" class="w-10 h-10 rounded-full object-cover border border-gray-100 dark:border-gray-700" data-alt="Avatar of user John Doe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvz6-U2Gcw34dBo6CN4n1Lt0c-6-SR0xhE4LeA8bPw5q2MyZirhY_Y1Qbh2URS24BTUBWxVI8emKqKh09oNrDwVpmDHA1ytbt2JvCKqF-WWurFY15BJqjI7CSJWrPX-ZQx9MEL3QU49ydcey42xNofFORkzwMshZMfIO7mXWKerGm78D7__SxmxBp5sd7J825vt5E6o64S-y83WBXJGK4ATD6hxtVAg3L5Hn8U2CQaiYHrergY9uPEI2VoMDl0R1feF6yuJeKF9Jy5"/>
+<div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">AlexM_92</div>
+<div class="text-xs text-text-muted">v4.0.2 • Verified User</div>
+</div>
+</div>
+<span class="text-xs text-text-muted">2 days ago</span>
+</div>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="ml-2 text-xs font-bold text-text-muted uppercase tracking-wider">Scam Alert</span>
+</div>
+<p class="text-text-main dark:text-gray-300 text-base leading-relaxed mb-3">
+                        Charged me twice for the annual subscription! I tried contacting support but the email bounces back. <span class="bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 px-1 rounded">The app doesn't even wake me up</span> anymore since the last update. It just crashes in the background. Absolutely useless.
+                    </p>
+<button class="text-primary text-sm font-medium hover:text-primary/80 flex items-center gap-1 group">
+                        Read full review
+                        <span class="material-icons-round text-base group-hover:translate-y-0.5 transition-transform">expand_more</span>
+</button>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
+                                SK
+                            </div>
+<div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">SarahK</div>
+<div class="text-xs text-text-muted">v4.0.1 • Verified User</div>
+</div>
+</div>
+<span class="text-xs text-text-muted">5 days ago</span>
+</div>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+</div>
+<p class="text-text-main dark:text-gray-300 text-base leading-relaxed mb-3">
+                        Great idea but crashes every time I open settings. I really wanted to like this because the interface is beautiful, but if I can't set an alarm, what's the point? <span class="bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 px-1 rounded">Fix the bugs please!</span>
+</p>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Avatar of user Mike Ross" class="w-10 h-10 rounded-full object-cover border border-gray-100 dark:border-gray-700" data-alt="Avatar of user Mike Ross" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJjdUxmwAR1a7VGmhov_rDYicz-6phWFulCKC0eoAfWynYR340L8hISJ75cRqyMmrP4yf_y-Zor06SSoWJPkCmLPGXyaOA10cebQNtQgHzjKjf9ItkE1DASw4sspI5iKAy-vbhGbxuS-aLocqz6zMdxfzIGxmhN5AOSA68Mrlp7ljCJMZkotoyAYWRX9-t-dC9Uuff12iXz6CvIuYTmvRqHAG8goJetso6TqrJ19F9_QFSNFCdaIeobpdKL0nrWm9eHePBKd8-PySv"/>
+<div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">Mike_Ross_Law</div>
+<div class="text-xs text-text-muted">v3.9.8 • Verified User</div>
+</div>
+</div>
+<span class="text-xs text-text-muted">1 week ago</span>
+</div>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="ml-2 text-xs font-bold text-text-muted uppercase tracking-wider">Ads Overload</span>
+</div>
+<p class="text-text-main dark:text-gray-300 text-base leading-relaxed mb-3">
+                        Too many ads, makes it unusable. Every time I wake up and try to turn off the alarm, I have to watch a 30 second video. Who thought this was a good idea? Uninstalled immediately.
+                    </p>
+</div>
+<!-- Review 4 -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md opacity-75 hover:opacity-100">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-500 font-bold text-sm">
+<span class="material-icons-round text-lg">person</span>
+</div>
+<div>
+<div class="text-sm font-bold text-gray-900 dark:text-white">User102938</div>
+<div class="text-xs text-text-muted">v4.0.2</div>
+</div>
+</div>
+<span class="text-xs text-text-muted">1 week ago</span>
+</div>
+<div class="flex items-center gap-1 mb-3">
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-primary text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+<span class="material-icons-round text-gray-200 dark:text-gray-700 text-sm">star</span>
+</div>
+<p class="text-text-main dark:text-gray-300 text-base leading-relaxed mb-3">
+                        Battery drain is insane. Went to bed with 80%, woke up with 10%. My phone was hot to the touch. This app is mining crypto or something in the background. Dangerous.
+                    </p>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="flex justify-center mt-4 pb-8">
+<button class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-text-main dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium shadow-sm">
+                    Load More Reviews
+                </button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button for mobile (hidden on desktop) -->
+<button class="fixed bottom-6 right-6 lg:hidden bg-primary text-white p-4 rounded-full shadow-lg shadow-primary/40 z-50">
+<span class="material-icons-round">add_task</span>
+</button>
+</body></html>

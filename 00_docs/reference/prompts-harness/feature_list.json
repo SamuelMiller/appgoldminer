@@ -1,0 +1,2306 @@
+[
+  {
+    "id": "chat-new",
+    "description": "User can start a new conversation from empty state",
+    "steps": [
+      "Step 1: Navigate to application root",
+      "Step 2: Click 'New Chat' button in sidebar",
+      "Step 3: Verify empty chat state with welcome message",
+      "Step 4: Check input field is focused and ready",
+      "Step 5: Verify conversation title shows 'New Chat'"
+    ],
+    "passes": true
+  },
+  {
+    "id": "chat-send",
+    "depends_on": ["chat-new"],
+    "description": "User can send a message and see it appear",
+    "steps": [
+      "Step 1: Start a new conversation",
+      "Step 2: Type a message in the input field",
+      "Step 3: Press Enter or click Send button",
+      "Step 4: Verify message appears in chat with proper styling",
+      "Step 5: Check message is right-aligned with user styling",
+      "Step 6: Verify input field is cleared after sending",
+      "Step 7: Check typing indicator appears"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-stream",
+    "depends_on": ["chat-send"],
+    "description": "User receives streaming response with typing indicator",
+    "steps": [
+      "Step 1: Send a message to Claude",
+      "Step 2: Verify typing indicator shows immediately",
+      "Step 3: Watch response stream in word by word",
+      "Step 4: Check typing indicator disappears when complete",
+      "Step 5: Verify response is left-aligned with assistant styling",
+      "Step 6: Check message formatting is preserved",
+      "Step 7: Verify scroll auto-follows new content"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-markdown",
+    "depends_on": ["chat-stream"],
+    "description": "Markdown content renders correctly in messages",
+    "steps": [
+      "Step 1: Send a message requesting markdown formatting",
+      "Step 2: Receive response with bold, italic, and inline code",
+      "Step 3: Verify **bold** text renders with proper styling",
+      "Step 4: Check *italic* text renders correctly",
+      "Step 5: Verify `inline code` has gray background",
+      "Step 6: Test bullet points and numbered lists",
+      "Step 7: Check header levels (H1, H2, H3) render properly",
+      "Step 8: Verify links are clickable and open in new tabs",
+      "Step 9: Test blockquote formatting"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-code-blocks",
+    "depends_on": ["chat-stream"],
+    "description": "Code blocks render with syntax highlighting and copy button",
+    "steps": [
+      "Step 1: Request a code example in any language",
+      "Step 2: Verify code renders in distinct block with monospace font",
+      "Step 3: Check language identifier appears in top-right",
+      "Step 4: Verify syntax highlighting is applied correctly",
+      "Step 5: Test copy button functionality",
+      "Step 6: Verify code content is copied to clipboard",
+      "Step 7: Check copy button shows feedback on click",
+      "Step 8: Test code blocks with multiple languages"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-stop-generation",
+    "depends_on": ["chat-stream"],
+    "description": "User can stop message generation during streaming",
+    "steps": [
+      "Step 1: Send a message that will generate long response",
+      "Step 2: Click stop button while streaming",
+      "Step 3: Verify streaming stops immediately",
+      "Step 4: Check partial response remains visible",
+      "Step 5: Verify input field becomes active again",
+      "Step 6: Test continue conversation from stopped point"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-input-resize",
+    "depends_on": ["chat-new"],
+    "description": "Input textarea auto-resizes based on content",
+    "steps": [
+      "Step 1: Start new conversation",
+      "Step 2: Type single line - verify default height",
+      "Step 3: Type multiple lines - verify height increases",
+      "Step 4: Test with very long content - verify reasonable max height",
+      "Step 5: Delete content - verify height decreases appropriately",
+      "Step 6: Test Shift+Enter for new lines within input"
+    ],
+    "passes": false
+  },
+  {
+    "id": "chat-keyboard-shortcuts",
+    "depends_on": ["chat-send"],
+    "description": "Keyboard shortcuts work for message sending",
+    "steps": [
+      "Step 1: Type message and press Enter",
+      "Step 2: Verify message sends (not new line)",
+      "Step 3: Type message and press Shift+Enter",
+      "Step 4: Verify new line is created in input",
+      "Step 5: Test Ctrl/Cmd+K opens command palette",
+      "Step 6: Test Escape key focuses input"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-title-auto",
+    "depends_on": ["chat-stream"],
+    "description": "Conversation title auto-generates from first exchange",
+    "steps": [
+      "Step 1: Start new conversation with 'New Chat' title",
+      "Step 2: Send first message and receive response",
+      "Step 3: Wait for title generation (few seconds)",
+      "Step 4: Verify title changes to meaningful summary",
+      "Step 5: Check title appears in sidebar list",
+      "Step 6: Verify title is not too long or too short"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-title-edit",
+    "depends_on": ["conv-title-auto"],
+    "description": "User can edit conversation title inline",
+    "steps": [
+      "Step 1: Select conversation with generated title",
+      "Step 2: Click on title in main chat area",
+      "Step 3: Verify title becomes editable input field",
+      "Step 4: Type new title and press Enter",
+      "Step 5: Check title updates in main area and sidebar",
+      "Step 6: Verify new title persists after refresh"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-create-new",
+    "depends_on": ["chat-new"],
+    "description": "New conversation creation saves to database",
+    "steps": [
+      "Step 1: Click 'New Chat' button",
+      "Step 2: Send first message",
+      "Step 3: Verify conversation appears in sidebar",
+      "Step 4: Check conversation has proper timestamp",
+      "Step 5: Verify conversation persists after page refresh",
+      "Step 6: Test multiple new conversations in sequence"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-switch",
+    "depends_on": ["conv-create-new"],
+    "description": "User can switch between conversations",
+    "steps": [
+      "Step 1: Create multiple conversations",
+      "Step 2: Click on different conversation in sidebar",
+      "Step 3: Verify chat area updates with selected conversation",
+      "Step 4: Check input field maintains focus",
+      "Step 5: Verify conversation context is preserved",
+      "Step 6: Test switching back and forth between conversations"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-delete",
+    "depends_on": ["conv-create-new"],
+    "description": "User can delete conversation with confirmation",
+    "steps": [
+      "Step 1: Right-click on conversation in sidebar",
+      "Step 2: Select 'Delete' from context menu",
+      "Step 3: Verify confirmation dialog appears",
+      "Step 4: Click 'Delete' to confirm",
+      "Step 5: Check conversation disappears from sidebar",
+      "Step 6: Verify conversation is removed from database"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-search",
+    "depends_on": ["conv-create-new"],
+    "description": "Search functionality finds conversations by title/content",
+    "steps": [
+      "Step 1: Create conversations with specific content",
+      "Step 2: Type search term in sidebar search box",
+      "Step 3: Verify results update in real-time",
+      "Step 4: Check both titles and message content are searched",
+      "Step 5: Test empty search shows all conversations",
+      "Step 6: Verify search highlighting in results"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-pin",
+    "depends_on": ["conv-create-new"],
+    "description": "User can pin important conversations",
+    "steps": [
+      "Step 1: Right-click on conversation in sidebar",
+      "Step 2: Select 'Pin' from context menu",
+      "Step 3: Verify pinned indicator appears",
+      "Step 4: Check conversation moves to pinned section",
+      "Step 5: Test unpinning conversation",
+      "Step 6: Verify pinned conversations persist"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-archive",
+    "depends_on": ["conv-create-new"],
+    "description": "User can archive old conversations",
+    "steps": [
+      "Step 1: Right-click on conversation in sidebar",
+      "Step 2: Select 'Archive' from context menu",
+      "Step 3: Verify conversation moves to archived section",
+      "Step 4: Check conversation can be restored from archive",
+      "Step 5: Test archived conversations don't appear in main list",
+      "Step 6: Verify archive status persists"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-duplicate",
+    "depends_on": ["conv-create-new"],
+    "description": "User can duplicate existing conversation",
+    "steps": [
+      "Step 1: Right-click on conversation with history",
+      "Step 2: Select 'Duplicate' from context menu",
+      "Step 3: Verify new conversation appears with '(Copy)' suffix",
+      "Step 4: Check all messages are copied correctly",
+      "Step 5: Verify duplicate can be edited independently",
+      "Step 6: Test duplicate maintains conversation settings"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-export-json",
+    "depends_on": ["conv-create-new"],
+    "description": "Export conversation to JSON format",
+    "steps": [
+      "Step 1: Right-click on conversation",
+      "Step 2: Select 'Export' then 'JSON' format",
+      "Step 3: Verify JSON file downloads",
+      "Step 4: Check JSON contains all messages and metadata",
+      "Step 5: Verify JSON structure is valid",
+      "Step 6: Test file can be imported or parsed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-export-markdown",
+    "depends_on": ["conv-create-new"],
+    "description": "Export conversation to Markdown format",
+    "steps": [
+      "Step 1: Right-click on conversation",
+      "Step 2: Select 'Export' then 'Markdown' format",
+      "Step 3: Verify Markdown file downloads",
+      "Step 4: Check Markdown formatting is readable",
+      "Step 5: Verify code blocks and formatting preserved",
+      "Step 6: Test file renders properly in Markdown viewer"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conv-export-pdf",
+    "depends_on": ["conv-create-new"],
+    "description": "Export conversation to PDF format",
+    "steps": [
+      "Step 1: Right-click on conversation",
+      "Step 2: Select 'Export' then 'PDF' format",
+      "Step 3: Verify PDF file downloads",
+      "Step 4: Check PDF formatting is clean and readable",
+      "Step 5: Verify code blocks and formatting preserved",
+      "Step 6: Test PDF can be opened and printed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-detection",
+    "depends_on": ["chat-stream"],
+    "description": "Artifacts are automatically detected in responses",
+    "steps": [
+      "Step 1: Send message requesting code artifact",
+      "Step 2: Receive response with artifact blocks",
+      "Step 3: Verify artifacts are automatically detected",
+      "Step 4: Check artifact panel slides in from right",
+      "Step 5: Verify multiple artifacts in single response handled",
+      "Step 6: Test artifact types: code, HTML, SVG, mermaid"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-code-viewer",
+    "depends_on": ["artifact-detection"],
+    "description": "Code artifacts display with syntax highlighting",
+    "steps": [
+      "Step 1: Generate code artifact (JavaScript function)",
+      "Step 2: Verify code appears in artifact panel with highlighting",
+      "Step 3: Check language is correctly identified",
+      "Step 4: Test copy functionality from artifact panel",
+      "Step 5: Verify code is properly formatted",
+      "Step 6: Test with different programming languages"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-html-preview",
+    "depends_on": ["artifact-detection"],
+    "description": "HTML artifacts render with live preview",
+    "steps": [
+      "Step 1: Generate HTML artifact",
+      "Step 2: Verify preview tab shows rendered HTML",
+      "Step 3: Check interactive elements work (buttons, forms)",
+      "Step 4: Test CSS styling in preview",
+      "Step 5: Verify JavaScript in HTML executes properly",
+      "Step 6: Switch between code and preview views"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-svg-preview",
+    "depends_on": ["artifact-detection"],
+    "description": "SVG artifacts render with scalable preview",
+    "steps": [
+      "Step 1: Generate SVG artifact",
+      "Step 2: Verify SVG renders in preview panel",
+      "Step 3: Check scaling works at different sizes",
+      "Step 4: Test interactive SVG elements (if any)",
+      "Step 5: Verify SVG colors and styling preserved",
+      "Step 6: Test complex SVG with multiple elements"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-react-preview",
+    "depends_on": ["artifact-detection"],
+    "description": "React component artifacts render in preview",
+    "steps": [
+      "Step 1: Generate React component artifact",
+      "Step 2: Verify component renders in preview panel",
+      "Step 3: Check component state and interactivity work",
+      "Step 4: Test component props and events",
+      "Step 5: Verify component styling is applied",
+      "Step 6: Test component with hooks and context"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-mermaid-render",
+    "depends_on": ["artifact-detection"],
+    "description": "Mermaid diagram artifacts render correctly",
+    "steps": [
+      "Step 1: Generate Mermaid diagram artifact",
+      "Step 2: Verify diagram renders in preview panel",
+      "Step 3: Test different diagram types (flowchart, sequence)",
+      "Step 4: Check diagram nodes and connections are correct",
+      "Step 5: Verify diagram text and labels are readable",
+      "Step 6: Test complex diagrams with many elements"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-text-document",
+    "depends_on": ["artifact-detection"],
+    "description": "Text document artifacts display properly",
+    "steps": [
+      "Step 1: Generate text document artifact",
+      "Step 2: Verify text displays with proper formatting",
+      "Step 3: Check line breaks and paragraphs preserved",
+      "Step 4: Test plain text with special characters",
+      "Step 5: Verify document is scrollable for long content",
+      "Step 6: Test document search within text"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-edit",
+    "depends_on": ["artifact-code-viewer"],
+    "description": "User can edit artifact content inline",
+    "steps": [
+      "Step 1: Generate code artifact",
+      "Step 2: Click edit button in artifact panel",
+      "Step 3: Verify code becomes editable in text area",
+      "Step 4: Make changes to artifact content",
+      "Step 5: Save changes and verify updates persist",
+      "Step 6: Test cancel edit functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-reprompt",
+    "depends_on": ["artifact-edit"],
+    "description": "User can re-prompt Claude to iterate on artifact",
+    "steps": [
+      "Step 1: Generate initial artifact",
+      "Step 2: Click 'Re-prompt' button in artifact panel",
+      "Step 3: Type feedback or request changes",
+      "Step 4: Send message to Claude",
+      "Step 5: Verify new version of artifact is generated",
+      "Step 6: Check version history is maintained"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-fullscreen",
+    "depends_on": ["artifact-code-viewer"],
+    "description": "Artifact can be viewed in full-screen mode",
+    "steps": [
+      "Step 1: Generate artifact with substantial content",
+      "Step 2: Click full-screen button in artifact panel",
+      "Step 3: Verify artifact expands to full screen",
+      "Step 4: Check all functionality works in full-screen",
+      "Step 5: Test exit full-screen with button or ESC key",
+      "Step 6: Verify panel returns to normal size"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-download",
+    "depends_on": ["artifact-code-viewer"],
+    "description": "User can download artifact content",
+    "steps": [
+      "Step 1: Generate code artifact",
+      "Step 2: Click download button in artifact panel",
+      "Step 3: Verify file downloads with correct name",
+      "Step 4: Check file content matches artifact",
+      "Step 5: Test download with different artifact types",
+      "Step 6: Verify file extension is appropriate"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-versioning",
+    "depends_on": ["artifact-reprompt"],
+    "description": "Artifact versioning tracks changes over time",
+    "steps": [
+      "Step 1: Generate initial artifact",
+      "Step 2: Re-prompt to create new version",
+      "Step 3: Verify version selector shows multiple versions",
+      "Step 4: Switch between versions and check content",
+      "Step 5: Verify timestamps for each version",
+      "Step 6: Test restore to previous version"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-multiple-tabs",
+    "depends_on": ["artifact-detection"],
+    "description": "Multiple artifacts display in tabbed interface",
+    "steps": [
+      "Step 1: Generate response with multiple artifacts",
+      "Step 2: Verify tabs appear for each artifact",
+      "Step 3: Click between tabs to switch artifacts",
+      "Step 4: Check active tab is clearly indicated",
+      "Step 5: Test tab scroll when too many artifacts",
+      "Step 6: Verify close tab functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-create",
+    "depends_on": [],
+    "description": "User can create new project to organize conversations",
+    "steps": [
+      "Step 1: Click project selector dropdown",
+      "Step 2: Select 'Create New Project'",
+      "Step 3: Enter project name and description",
+      "Step 4: Choose project color",
+      "Step 5: Click 'Create Project'",
+      "Step 6: Verify project appears in selector",
+      "Step 7: Check project is selected automatically"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-selector",
+    "depends_on": ["project-create"],
+    "description": "Project selector dropdown shows all projects",
+    "steps": [
+      "Step 1: Create multiple projects",
+      "Step 2: Click project selector dropdown",
+      "Step 3: Verify all projects appear in list",
+      "Step 4: Check project colors are displayed",
+      "Step 5: Test project switching functionality",
+      "Step 6: Verify current project is highlighted"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-custom-instructions",
+    "depends_on": ["project-create"],
+    "description": "Project-specific custom instructions affect responses",
+    "steps": [
+      "Step 1: Create new project",
+      "Step 2: Add custom instructions to project settings",
+      "Step 3: Start conversation in this project",
+      "Step 4: Send test message",
+      "Step 5: Verify response follows custom instructions",
+      "Step 6: Test different project has different behavior"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-move-conversation",
+    "depends_on": ["project-create", "conv-create-new"],
+    "description": "Conversations can be moved between projects",
+    "steps": [
+      "Step 1: Create conversation in Project A",
+      "Step 2: Create Project B",
+      "Step 3: Right-click conversation and select 'Move to Project'",
+      "Step 4: Choose Project B from dropdown",
+      "Step 5: Verify conversation moves to Project B",
+      "Step 6: Check conversation disappears from Project A"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-settings",
+    "depends_on": ["project-create"],
+    "description": "Project settings modal allows configuration",
+    "steps": [
+      "Step 1: Select project from dropdown",
+      "Step 2: Click project settings icon",
+      "Step 3: Verify settings modal opens with tabs",
+      "Step 4: Modify project name and description",
+      "Step 5: Change project color",
+      "Step 6: Update custom instructions",
+      "Step 7: Save changes and verify they persist"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-delete",
+    "depends_on": ["project-create"],
+    "description": "Project can be deleted with conversation handling",
+    "steps": [
+      "Step 1: Create project with conversations",
+      "Step 2: Open project settings modal",
+      "Step 3: Click 'Delete Project'",
+      "Step 4: Choose what to do with conversations",
+      "Step 5: Confirm deletion",
+      "Step 6: Verify project is removed",
+      "Step 7: Check conversations are handled per choice"
+    ],
+    "passes": false
+  },
+  {
+    "id": "model-selector-default",
+    "depends_on": [],
+    "description": "Model selector shows Claude Sonnet 4.5 as default",
+    "steps": [
+      "Step 1: Start new conversation",
+      "Step 2: Look at model selector badge",
+      "Step 3: Verify 'Claude Sonnet 4.5' is selected",
+      "Step 4: Check default model matches specification",
+      "Step 5: Verify model persists across conversation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "model-switch-conversation",
+    "depends_on": ["chat-stream"],
+    "description": "Model can be switched mid-conversation",
+    "steps": [
+      "Step 1: Start conversation with default model",
+      "Step 2: Click model selector dropdown",
+      "Step 3: Choose different model (Haiku or Opus)",
+      "Step 4: Verify model badge updates",
+      "Step 5: Send new message",
+      "Step 6: Verify response uses new model"
+    ],
+    "passes": false
+  },
+  {
+    "id": "model-capabilities-display",
+    "depends_on": [],
+    "description": "Model capabilities are displayed in selector",
+    "steps": [
+      "Step 1: Click model selector dropdown",
+      "Step 2: Hover over each model option",
+      "Step 3: Verify capability badges appear",
+      "Step 4: Check context window info is shown",
+      "Step 5: Verify model descriptions are helpful",
+      "Step 6: Test model-specific features display"
+    ],
+    "passes": false
+  },
+  {
+    "id": "model-comparison",
+    "depends_on": [],
+    "description": "Model comparison view shows differences",
+    "steps": [
+      "Step 1: Open model selector dropdown",
+      "Step 2: Click 'Compare Models' option",
+      "Step 3: Verify comparison modal opens",
+      "Step 4: Check capabilities are compared side-by-side",
+      "Step 5: Verify context windows are displayed",
+      "Step 6: Check pricing information is shown"
+    ],
+    "passes": false
+  },
+  {
+    "id": "settings-modal-open",
+    "depends_on": [],
+    "description": "Settings modal opens from sidebar gear icon",
+    "steps": [
+      "Step 1: Locate settings gear icon in sidebar",
+      "Step 2: Click the gear icon",
+      "Step 3: Verify settings modal opens",
+      "Step 4: Check modal has tabbed interface",
+      "Step 5: Verify modal can be closed with X or ESC",
+      "Step 6: Test modal backdrop click closes modal"
+    ],
+    "passes": false
+  },
+  {
+    "id": "theme-light-mode",
+    "depends_on": ["settings-modal-open"],
+    "description": "Light theme applies correctly",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Select 'Light' theme",
+      "Step 4: Apply settings",
+      "Step 5: Verify interface uses light colors",
+      "Step 6: Check text contrast is readable",
+      "Step 7: Verify theme persists after refresh"
+    ],
+    "passes": false
+  },
+  {
+    "id": "theme-dark-mode",
+    "depends_on": ["settings-modal-open"],
+    "description": "Dark theme applies correctly",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Select 'Dark' theme",
+      "Step 4: Apply settings",
+      "Step 5: Verify interface uses dark colors",
+      "Step 6: Check text contrast is readable",
+      "Step 7: Verify theme persists after refresh"
+    ],
+    "passes": false
+  },
+  {
+    "id": "theme-auto-mode",
+    "depends_on": ["theme-light-mode", "theme-dark-mode"],
+    "description": "Auto theme switches based on system preference",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Select 'Auto' theme",
+      "Step 4: Apply settings",
+      "Step 5: Change system dark/light mode",
+      "Step 6: Verify interface follows system preference",
+      "Step 7: Test theme changes dynamically"
+    ],
+    "passes": false
+  },
+  {
+    "id": "font-size-adjustment",
+    "depends_on": ["settings-modal-open"],
+    "description": "Font size can be adjusted in settings",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Adjust font size slider",
+      "Step 4: Verify text size changes in real-time",
+      "Step 5: Test multiple size options",
+      "Step 6: Apply settings and verify persistence",
+      "Step 7: Check all UI elements scale properly"
+    ],
+    "passes": false
+  },
+  {
+    "id": "message-density-compact",
+    "depends_on": ["settings-modal-open"],
+    "description": "Compact message density reduces spacing",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Select 'Compact' message density",
+      "Step 4: Apply settings",
+      "Step 5: Verify message spacing is reduced",
+      "Step 6: Check interface feels less spacious",
+      "Step 7: Test readability is maintained"
+    ],
+    "passes": false
+  },
+  {
+    "id": "message-density-spacious",
+    "depends_on": ["settings-modal-open"],
+    "description": "Spacious message density increases spacing",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Appearance tab",
+      "Step 3: Select 'Spacious' message density",
+      "Step 4: Apply settings",
+      "Step 5: Verify message spacing is increased",
+      "Step 6: Check interface feels more breathable",
+      "Step 7: Test readability with extra spacing"
+    ],
+    "passes": false
+  },
+  {
+    "id": "code-theme-selection",
+    "depends_on": ["chat-code-blocks", "settings-modal-open"],
+    "description": "Code block theme can be changed",
+    "steps": [
+      "Step 1: Generate code block in conversation",
+      "Step 2: Open settings modal",
+      "Step 3: Go to Appearance tab",
+      "Step 4: Select different code theme",
+      "Step 5: Apply settings",
+      "Step 6: Verify code block colors change",
+      "Step 7: Test syntax highlighting remains accurate"
+    ],
+    "passes": false
+  },
+  {
+    "id": "custom-instructions-global",
+    "depends_on": ["settings-modal-open"],
+    "description": "Global custom instructions affect all conversations",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Custom Instructions tab",
+      "Step 3: Enter global custom instructions",
+      "Step 4: Save settings",
+      "Step 5: Start new conversation in any project",
+      "Step 6: Send test message",
+      "Step 7: Verify response follows global instructions"
+    ],
+    "passes": false
+  },
+  {
+    "id": "custom-instructions-templates",
+    "depends_on": ["custom-instructions-global"],
+    "description": "Custom instruction templates can be saved and reused",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Custom Instructions tab",
+      "Step 3: Create custom instruction template",
+      "Step 4: Save template with name",
+      "Step 5: Verify template appears in saved list",
+      "Step 6: Test applying template to new instruction",
+      "Step 7: Verify templates persist across sessions"
+    ],
+    "passes": false
+  },
+  {
+    "id": "temperature-control",
+    "depends_on": ["settings-modal-open"],
+    "description": "Temperature slider controls response creativity",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Advanced Settings tab",
+      "Step 3: Adjust temperature slider",
+      "Step 4: Set temperature to 0.1 (deterministic)",
+      "Step 5: Start conversation and send same prompt twice",
+      "Step 6: Verify responses are very similar",
+      "Step 7: Set temperature to 1.0 and test creative responses"
+    ],
+    "passes": false
+  },
+  {
+    "id": "max-tokens-adjustment",
+    "depends_on": ["settings-modal-open"],
+    "description": "Max tokens setting limits response length",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Advanced Settings tab",
+      "Step 3: Set max tokens to low value (50)",
+      "Step 4: Save settings",
+      "Step 5: Send prompt expecting long response",
+      "Step 6: Verify response is cut off at token limit",
+      "Step 7: Test with higher token limit"
+    ],
+    "passes": false
+  },
+  {
+    "id": "image-upload",
+    "depends_on": ["chat-send"],
+    "description": "User can upload images in messages",
+    "steps": [
+      "Step 1: Click attachment button in input area",
+      "Step 2: Select image file from computer",
+      "Step 3: Verify image preview appears in input",
+      "Step 4: Type message with image context",
+      "Step 5: Send message",
+      "Step 6: Verify image appears in user message bubble",
+      "Step 7: Check Claude acknowledges image content"
+    ],
+    "passes": false
+  },
+  {
+    "id": "message-edit",
+    "depends_on": ["chat-send"],
+    "description": "User can edit sent messages",
+    "steps": [
+      "Step 1: Send a message",
+      "Step 2: Hover over message and click edit icon",
+      "Step 3: Verify message becomes editable",
+      "Step 4: Modify message content",
+      "Step 5: Save changes",
+      "Step 6: Verify message updates and regenerates response",
+      "Step 7: Test cancel edit functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "message-regenerate",
+    "depends_on": ["chat-stream"],
+    "description": "User can regenerate assistant responses",
+    "steps": [
+      "Step 1: Send message and receive response",
+      "Step 2: Click regenerate button on assistant message",
+      "Step 3: Verify new response is generated",
+      "Step 4: Check response is different from original",
+      "Step 5: Test multiple regenerations",
+      "Step 6: Verify original response is not lost"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-branching",
+    "depends_on": ["message-edit"],
+    "description": "User can branch conversation from any message",
+    "steps": [
+      "Step 1: Have conversation with multiple messages",
+      "Step 2: Right-click on earlier message",
+      "Step 3: Select 'Branch from here'",
+      "Step 4: Verify new conversation branch is created",
+      "Step 5: Check branch contains messages up to selected point",
+      "Step 6: Test independent development of branches"
+    ],
+    "passes": false
+  },
+  {
+    "id": "share-conversation-link",
+    "depends_on": ["conv-create-new"],
+    "description": "Conversation can be shared via read-only link",
+    "steps": [
+      "Step 1: Right-click on conversation",
+      "Step 2: Select 'Share'",
+      "Step 3: Choose 'Share via link'",
+      "Step 4: Verify share link is generated",
+      "Step 5: Copy link and open in new tab/incognito",
+      "Step 6: Verify conversation displays in read-only mode",
+      "Step 7: Test editing is disabled in shared view"
+    ],
+    "passes": false
+  },
+  {
+    "id": "share-conversation-public",
+    "depends_on": ["share-conversation-link"],
+    "description": "Public sharing allows anyone to view conversation",
+    "steps": [
+      "Step 1: Open share dialog for conversation",
+      "Step 2: Enable 'Public sharing' option",
+      "Step 3: Generate share link",
+      "Step 4: Test link works without authentication",
+      "Step 5: Verify conversation is fully visible",
+      "Step 6: Test disabling public sharing"
+    ],
+    "passes": false
+  },
+  {
+    "id": "prompt-library-create",
+    "depends_on": ["settings-modal-open"],
+    "description": "User can save prompts to prompt library",
+    "steps": [
+      "Step 1: Type or select effective prompt",
+      "Step 2: Click 'Save to prompt library'",
+      "Step 3: Enter prompt title and description",
+      "Step 4: Select category and tags",
+      "Step 5: Save prompt",
+      "Step 6: Verify prompt appears in library",
+      "Step 7: Test prompt is searchable"
+    ],
+    "passes": false
+  },
+  {
+    "id": "prompt-library-use",
+    "depends_on": ["prompt-library-create"],
+    "description": "Saved prompts can be used in conversations",
+    "steps": [
+      "Step 1: Open prompt library modal",
+      "Step 2: Browse or search for saved prompt",
+      "Step 3: Click 'Use this prompt'",
+      "Step 4: Verify prompt populates input field",
+      "Step 5: Send message with library prompt",
+      "Step 6: Check response quality matches prompt intent"
+    ],
+    "passes": false
+  },
+  {
+    "id": "prompt-library-categories",
+    "depends_on": ["prompt-library-create"],
+    "description": "Prompt library organizes prompts by categories",
+    "steps": [
+      "Step 1: Create prompts in different categories",
+      "Step 2: Open prompt library modal",
+      "Step 3: Verify category filtering works",
+      "Step 4: Test category navigation",
+      "Step 5: Check uncategorized prompts section",
+      "Step 6: Verify category counts are accurate"
+    ],
+    "passes": false
+  },
+  {
+    "id": "search-conversations",
+    "depends_on": ["conv-create-new"],
+    "description": "Global search finds conversations across projects",
+    "steps": [
+      "Step 1: Create conversations with varied content",
+      "Step 2: Use command palette (Ctrl/Cmd+K)",
+      "Step 3: Type search query",
+      "Step 4: Verify conversation results appear",
+      "Step 5: Check results show matching snippets",
+      "Step 6: Test search with different query types"
+    ],
+    "passes": false
+  },
+  {
+    "id": "search-messages",
+    "depends_on": ["search-conversations"],
+    "description": "Search finds specific messages within conversations",
+    "steps": [
+      "Step 1: Use command palette search",
+      "Step 2: Search for specific phrase or keyword",
+      "Step 3: Verify matching messages are highlighted",
+      "Step 4: Click on message result",
+      "Step 5: Verify conversation opens with message scrolled into view",
+      "Step 6: Test message highlighting in conversation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "search-artifacts",
+    "depends_on": ["artifact-detection"],
+    "description": "Search functionality finds artifacts by content",
+    "steps": [
+      "Step 1: Generate multiple artifacts with varied content",
+      "Step 2: Use search to find artifact content",
+      "Step 3: Verify artifact results appear in search",
+      "Step 4: Click on artifact result",
+      "Step 5: Verify conversation opens with artifact panel active",
+      "Step 6: Test artifact content highlighting"
+    ],
+    "passes": false
+  },
+  {
+    "id": "command-palette",
+    "depends_on": [],
+    "description": "Command palette provides quick access to actions",
+    "steps": [
+      "Step 1: Press Ctrl/Cmd+K to open command palette",
+      "Step 2: Verify palette opens with focus on input",
+      "Step 3: Type 'new chat' and see command highlighted",
+      "Step 4: Select command with Enter or click",
+      "Step 5: Verify action executes correctly",
+      "Step 6: Test palette navigation with arrow keys",
+      "Step 7: Test ESC to close palette"
+    ],
+    "passes": false
+  },
+  {
+    "id": "usage-display-per-message",
+    "depends_on": ["chat-stream"],
+    "description": "Token usage displays for each message",
+    "steps": [
+      "Step 1: Send message and receive response",
+      "Step 2: Hover over message to see usage info",
+      "Step 3: Verify input/output token counts shown",
+      "Step 4: Check cost estimation is displayed",
+      "Step 5: Test usage display for long messages",
+      "Step 6: Verify usage accuracy across different models"
+    ],
+    "passes": false
+  },
+  {
+    "id": "usage-dashboard-daily",
+    "depends_on": ["usage-display-per-message"],
+    "description": "Daily usage dashboard shows consumption",
+    "steps": [
+      "Step 1: Send multiple messages throughout day",
+      "Step 2: Open usage dashboard from settings",
+      "Step 3: Check Daily usage tab",
+      "Step 4: Verify token totals are accurate",
+      "Step 5: Check cost estimates for the day",
+      "Step 6: Test usage breakdown by model"
+    ],
+    "passes": false
+  },
+  {
+    "id": "usage-dashboard-monthly",
+    "depends_on": ["usage-dashboard-daily"],
+    "description": "Monthly usage dashboard shows consumption trends",
+    "steps": [
+      "Step 1: Have usage over multiple days",
+      "Step 2: Open usage dashboard",
+      "Step 3: Check Monthly usage tab",
+      "Step 4: Verify monthly totals are calculated",
+      "Step 5: Check usage trends over time",
+      "Step 6: Test month navigation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "usage-limits-warnings",
+    "depends_on": ["usage-dashboard-daily"],
+    "description": "Usage limits and warnings appear when thresholds reached",
+    "steps": [
+      "Step 1: Set usage limit in settings",
+      "Step 2: Send messages approaching limit",
+      "Step 3: Verify warning appears when threshold reached",
+      "Step 4: Check warning includes current usage and limit",
+      "Step 5: Test limit behavior when exceeded",
+      "Step 6: Verify limit can be adjusted"
+    ],
+    "passes": false
+  },
+  {
+    "id": "welcome-screen-new-user",
+    "depends_on": [],
+    "description": "Welcome screen appears for new users",
+    "steps": [
+      "Step 1: Clear app data or visit first time",
+      "Step 2: Verify welcome screen appears",
+      "Step 3: Check welcome message explains features",
+      "Step 4: Test getting started prompts",
+      "Step 5: Verify 'Start chatting' button works",
+      "Step 6: Test skip welcome option"
+    ],
+    "passes": false
+  },
+  {
+    "id": "feature-tour",
+    "depends_on": ["welcome-screen-new-user"],
+    "description": "Interactive feature tour guides new users",
+    "steps": [
+      "Step 1: Click 'Take a tour' on welcome screen",
+      "Step 2: Verify tour overlay appears",
+      "Step 3: Check tour highlights key features",
+      "Step 4: Test tour navigation (Next, Previous)",
+      "Step 5: Complete tour and verify all features covered",
+      "Step 6: Test skip tour functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "keyboard-shortcuts-reference",
+    "depends_on": ["settings-modal-open"],
+    "description": "Keyboard shortcuts reference shows all shortcuts",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Shortcuts tab",
+      "Step 3: Verify comprehensive shortcut list appears",
+      "Step 4: Check shortcuts are grouped by category",
+      "Step 5: Test searching shortcuts",
+      "Step 6: Verify shortcuts reference is printable"
+    ],
+    "passes": false
+  },
+  {
+    "id": "accessibility-keyboard-navigation",
+    "depends_on": ["chat-new"],
+    "description": "Full keyboard navigation works without mouse",
+    "steps": [
+      "Step 1: Use Tab to navigate through interface",
+      "Step 2: Verify all interactive elements receive focus",
+      "Step 3: Test Enter and Space to activate buttons",
+      "Step 4: Check Escape closes modals and returns focus",
+      "Step 5: Test Arrow keys for list navigation",
+      "Step 6: Verify focus indicators are visible"
+    ],
+    "passes": false
+  },
+  {
+    "id": "accessibility-screen-reader",
+    "depends_on": ["chat-stream"],
+    "description": "Screen reader announces important changes",
+    "steps": [
+      "Step 1: Enable screen reader or testing tools",
+      "Step 2: Send message and verify it's announced",
+      "Step 3: Check streaming response updates are announced",
+      "Step 4: Test error messages are properly announced",
+      "Step 5: Verify form fields have proper labels",
+      "Step 6: Check ARIA roles and descriptions"
+    ],
+    "passes": false
+  },
+  {
+    "id": "high-contrast-mode",
+    "depends_on": ["settings-modal-open"],
+    "description": "High contrast mode improves visibility",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Accessibility tab",
+      "Step 3: Enable high contrast mode",
+      "Step 4: Apply settings",
+      "Step 5: Verify increased contrast throughout UI",
+      "Step 6: Check text remains readable",
+      "Step 7: Test with different themes"
+    ],
+    "passes": false
+  },
+  {
+    "id": "reduced-motion",
+    "depends_on": ["settings-modal-open"],
+    "description": "Reduced motion option disables animations",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Accessibility tab",
+      "Step 3: Enable reduced motion",
+      "Step 4: Apply settings",
+      "Step 5: Test message appearance (no fade/slide)",
+      "Step 6: Check modal transitions are instant",
+      "Step 7: Verify hover effects are minimal"
+    ],
+    "passes": false
+  },
+  {
+    "id": "responsive-mobile",
+    "depends_on": ["chat-send"],
+    "description": "Interface adapts to mobile screen sizes",
+    "steps": [
+      "Step 1: Resize browser to mobile width (< 768px)",
+      "Step 2: Verify sidebar collapses to hamburger menu",
+      "Step 3: Check chat area takes full width",
+      "Step 4: Test mobile-friendly input area",
+      "Step 5: Verify artifact panel slides over content",
+      "Step 6: Check touch targets are appropriately sized"
+    ],
+    "passes": false
+  },
+  {
+    "id": "responsive-tablet",
+    "depends_on": ["responsive-mobile"],
+    "description": "Interface adapts to tablet screen sizes",
+    "steps": [
+      "Step 1: Resize browser to tablet width (768px - 1024px)",
+      "Step 2: Verify layout adjusts appropriately",
+      "Step 3: Check sidebar may remain visible but smaller",
+      "Step 4: Test chat area width is comfortable",
+      "Step 5: Verify artifact panel behavior on tablet",
+      "Step 6: Check touch and mouse interactions work"
+    ],
+    "passes": false
+  },
+  {
+    "id": "touch-gestures",
+    "depends_on": ["responsive-mobile"],
+    "description": "Touch gestures work on mobile devices",
+    "steps": [
+      "Step 1: On mobile device or emulator",
+      "Step 2: Test swipe to open sidebar",
+      "Step 3: Check swipe to close artifact panel",
+      "Step 4: Test tap to focus input",
+      "Step 5: Verify pinch zoom doesn't break interface",
+      "Step 6: Test long press for context menus"
+    ],
+    "passes": false
+  },
+  {
+    "id": "collapsible-sidebar",
+    "depends_on": ["responsive-mobile"],
+    "description": "Sidebar can be collapsed and expanded",
+    "steps": [
+      "Step 1: Click sidebar collapse button",
+      "Step 2: Verify sidebar collapses to minimal width",
+      "Step 3: Check chat area expands to use space",
+      "Step 4: Click expand button to restore sidebar",
+      "Step 5: Test collapse state persists",
+      "Step 6: Check keyboard shortcut for sidebar toggle"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-panel-mobile",
+    "depends_on": ["artifact-detection", "responsive-mobile"],
+    "description": "Artifact panel adapts to mobile layout",
+    "steps": [
+      "Step 1: On mobile, generate artifact",
+      "Step 2: Verify artifact panel slides over full screen",
+      "Step 3: Test swipe gestures to close panel",
+      "Step 4: Check back button returns to chat",
+      "Step 5: Verify panel controls are touch-friendly",
+      "Step 6: Test artifact editing on mobile"
+    ],
+    "passes": false
+  },
+  {
+    "id": "pwa-install",
+    "depends_on": ["responsive-mobile"],
+    "description": "Application can be installed as PWA",
+    "steps": [
+      "Step 1: Visit application in supported browser",
+      "Step 2: Verify install prompt appears",
+      "Step 3: Click install button",
+      "Step 4: Check app installs to device",
+      "Step 5: Verify PWA launches from home screen",
+      "Step 6: Test offline functionality if applicable"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-folders-create",
+    "depends_on": ["conv-create-new"],
+    "description": "User can create folders to organize conversations",
+    "steps": [
+      "Step 1: Right-click in conversation list area",
+      "Step 2: Select 'Create Folder'",
+      "Step 3: Enter folder name",
+      "Step 4: Verify folder appears in sidebar",
+      "Step 5: Test nested folder creation",
+      "Step 6: Check folder can be renamed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-folders-move",
+    "depends_on": ["conversation-folders-create"],
+    "description": "Conversations can be moved to folders",
+    "steps": [
+      "Step 1: Create conversation and folder",
+      "Step 2: Drag conversation to folder",
+      "Step 3: Verify conversation moves into folder",
+      "Step 4: Test right-click move to folder option",
+      "Step 5: Check conversation appears in folder list",
+      "Step 6: Test moving between folders"
+    ],
+    "passes": false
+  },
+  {
+    "id": "api-key-management",
+    "depends_on": ["settings-modal-open"],
+    "description": "API keys can be managed in settings",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to API Keys tab",
+      "Step 3: Add new API key with name",
+      "Step 4: Verify key is stored securely",
+      "Step 5: Test key validation",
+      "Step 6: Check key usage display",
+      "Step 7: Test key deletion and replacement"
+    ],
+    "passes": false
+  },
+  {
+    "id": "data-export-all",
+    "depends_on": ["conv-create-new"],
+    "description": "All user data can be exported",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Data & Privacy tab",
+      "Step 3: Click 'Export all data'",
+      "Step 4: Verify export process starts",
+      "Step 5: Check export file contains all conversations",
+      "Step 6: Verify artifacts are included in export",
+      "Step 7: Test export file integrity"
+    ],
+    "passes": false
+  },
+  {
+    "id": "data-import",
+    "depends_on": ["data-export-all"],
+    "description": "Previously exported data can be imported",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Data & Privacy tab",
+      "Step 3: Click 'Import data'",
+      "Step 4: Select previously exported file",
+      "Step 5: Verify import preview shows content",
+      "Step 6: Confirm import",
+      "Step 7: Check conversations and artifacts are restored"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-templates",
+    "depends_on": ["prompt-library-create"],
+    "description": "Conversation templates provide starting points",
+    "steps": [
+      "Step 1: Open prompt library",
+      "Step 2: Go to Conversation Templates section",
+      "Step 3: Browse available templates",
+      "Step 4: Click 'Use template'",
+      "Step 5: Verify new conversation starts with template",
+      "Step 6: Check template content is pre-populated",
+      "Step 7: Test custom template creation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "example-conversations",
+    "depends_on": ["welcome-screen-new-user"],
+    "description": "Example conversations showcase capabilities",
+    "steps": [
+      "Step 1: On welcome screen, find examples section",
+      "Step 2: Browse example conversation topics",
+      "Step 3: Click on example to load",
+      "Step 4: Verify example conversation loads",
+      "Step 5: Check examples show different features",
+      "Step 6: Test example conversation interaction"
+    ],
+    "passes": false
+  },
+  {
+    "id": "quick-actions-menu",
+    "depends_on": ["command-palette"],
+    "description": "Quick actions menu provides common tasks",
+    "steps": [
+      "Step 1: Click quick actions button (or use shortcut)",
+      "Step 2: Verify menu appears with common actions",
+      "Step 3: Test new chat action",
+      "Step 4: Test settings action",
+      "Step 5: Test help action",
+      "Step 6: Verify actions execute correctly"
+    ],
+    "passes": false
+  },
+  {
+    "id": "auto-save-conversation",
+    "depends_on": ["chat-stream"],
+    "description": "Conversations are automatically saved",
+    "steps": [
+      "Step 1: Start new conversation",
+      "Step 2: Send multiple messages",
+      "Step 3: Refresh browser page",
+      "Step 4: Verify conversation history is preserved",
+      "Step 5: Check conversation appears in sidebar",
+      "Step 6: Test auto-save after network interruption"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-handling-api",
+    "depends_on": ["chat-stream"],
+    "description": "API errors are handled gracefully",
+    "steps": [
+      "Step 1: Send message when API is unavailable",
+      "Step 2: Verify error message appears",
+      "Step 3: Check error is user-friendly",
+      "Step 4: Test retry functionality",
+      "Step 5: Verify interface remains usable",
+      "Step 6: Check error logging occurs"
+    ],
+    "passes": false
+  },
+  {
+    "id": "error-handling-network",
+    "depends_on": ["auto-save-conversation"],
+    "description": "Network interruptions are handled gracefully",
+    "steps": [
+      "Step 1: Start sending message",
+      "Step 2: Disconnect network during transmission",
+      "Step 3: Verify retry mechanism attempts reconnection",
+      "Step 4: Check pending messages are queued",
+      "Step 5: Test reconnection when network restored",
+      "Step 6: Verify data integrity maintained"
+    ],
+    "passes": false
+  },
+  {
+    "id": "loading-skeletons",
+    "depends_on": ["chat-new"],
+    "description": "Loading skeletons show during data fetching",
+    "steps": [
+      "Step 1: Open application with slow network",
+      "Step 2: Verify skeleton loaders appear in sidebar",
+      "Step 3: Check conversation list shows skeletons",
+      "Step 4: Test skeleton animation is subtle",
+      "Step 5: Verify content replaces skeletons when loaded",
+      "Step 6: Test skeleton accessibility"
+    ],
+    "passes": false
+  },
+  {
+    "id": "infinite-scroll-conversations",
+    "depends_on": ["conv-create-new"],
+    "description": "Conversation list uses infinite scroll",
+    "steps": [
+      "Step 1: Create many conversations (> 50)",
+      "Step 2: Scroll to bottom of conversation list",
+      "Step 3: Verify more conversations load automatically",
+      "Step 4: Test loading indicator during fetch",
+      "Step 5: Check scroll performance with many items",
+      "Step 6: Verify all conversations eventually load"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-timestamps",
+    "depends_on": ["conv-create-new"],
+    "description": "Conversation timestamps show creation and update times",
+    "steps": [
+      "Step 1: Create new conversation",
+      "Step 2: Verify creation timestamp appears",
+      "Step 3: Send message and update conversation",
+      "Step 4: Check last updated timestamp changes",
+      "Step 5: Test relative time display (2 hours ago)",
+      "Step 6: Verify hover shows absolute time"
+    ],
+    "passes": false
+  },
+  {
+    "id": "unread-indicators",
+    "depends_on": ["conv-switch"],
+    "description": "Unread message indicators appear on conversations",
+    "steps": [
+      "Step 1: Start conversation and receive response",
+      "Step 2: Switch to different conversation",
+      "Step 3: Have new response arrive in original conversation",
+      "Step 4: Verify unread indicator appears on conversation",
+      "Step 5: Click conversation to clear indicator",
+      "Step 6: Test indicator persistence"
+    ],
+    "passes": false
+  },
+  {
+    "id": "message-reactions",
+    "depends_on": ["chat-stream"],
+    "description": "Users can react to messages",
+    "steps": [
+      "Step 1: Hover over assistant message",
+      "Step 2: Click reaction button",
+      "Step 3: Select reaction emoji",
+      "Step 4: Verify reaction appears on message",
+      "Step 5: Test multiple reactions on same message",
+      "Step 6: Check reaction removal functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "character-counter",
+    "depends_on": ["chat-input-resize"],
+    "description": "Character counter shows message length",
+    "steps": [
+      "Step 1: Type short message in input field",
+      "Step 2: Verify character count appears",
+      "Step 3: Type longer message approaching limits",
+      "Step 4: Check counter updates in real-time",
+      "Step 5: Verify visual indicator when approaching limit",
+      "Step 6: Test counter with different character sets"
+    ],
+    "passes": false
+  },
+  {
+    "id": "token-estimation",
+    "depends_on": ["character-counter"],
+    "description": "Token estimation shows message cost",
+    "steps": [
+      "Step 1: Type message in input field",
+      "Step 2: Verify token count estimate appears",
+      "Step 3: Test with different content types",
+      "Step 4: Check estimate accuracy",
+      "Step 5: Test with code and special characters",
+      "Step 6: Verify cost calculation is displayed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "context-window-indicator",
+    "depends_on": ["model-selector-default"],
+    "description": "Context window indicator shows remaining capacity",
+    "steps": [
+      "Step 1: Start long conversation",
+      "Step 2: Check context window indicator in UI",
+      "Step 3: Verify it shows used/total tokens",
+      "Step 4: Add more messages and check indicator updates",
+      "Step 5: Test warning when approaching limit",
+      "Step 6: Verify indicator differs by model"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-grouping-date",
+    "depends_on": ["conv-create-new"],
+    "description": "Conversations are grouped by date in sidebar",
+    "steps": [
+      "Step 1: Create conversations on different days",
+      "Step 2: Verify conversations grouped by date",
+      "Step 3: Check group headers: Today, Yesterday, etc.",
+      "Step 4: Test older conversations group by month",
+      "Step 5: Verify grouping updates with new conversations",
+      "Step 6: Check empty groups are hidden"
+    ],
+    "passes": false
+  },
+  {
+    "id": "duplicate-detection",
+    "depends_on": ["conv-create-new"],
+    "description": "Duplicate conversations are detected and handled",
+    "steps": [
+      "Step 1: Start conversation with specific prompt",
+      "Step 2: Start another conversation with same prompt",
+      "Step 3: Verify system suggests similar conversation",
+      "Step 4: Test option to continue existing conversation",
+      "Step 5: Check duplicate detection accuracy",
+      "Step 6: Test manual override of duplicate warning"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-analytics",
+    "depends_on": ["usage-dashboard-daily"],
+    "description": "Conversation analytics show usage patterns",
+    "steps": [
+      "Step 1: Use application over time period",
+      "Step 2: Open analytics dashboard",
+      "Step 3: Check conversation frequency chart",
+      "Step 4: Verify average conversation length display",
+      "Step 5: Test model usage breakdown",
+      "Step 6: Check project activity statistics"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-knowledge-base",
+    "depends_on": ["project-create"],
+    "description": "Projects can have knowledge base documents",
+    "steps": [
+      "Step 1: Create new project",
+      "Step 2: Open project settings",
+      "Step 3: Go to Knowledge Base tab",
+      "Step 4: Upload document file",
+      "Step 5: Verify document appears in knowledge base",
+      "Step 6: Test document deletion and replacement",
+      "Step 7: Check knowledge base affects responses"
+    ],
+    "passes": false
+  },
+  {
+    "id": "team-workspaces-mock",
+    "depends_on": ["project-create"],
+    "description": "Mock team workspace functionality",
+    "steps": [
+      "Step 1: Create project with team features",
+      "Step 2: Add team members (mock)",
+      "Step 3: Verify member list appears",
+      "Step 4: Test member role assignment",
+      "Step 5: Check workspace sharing options",
+      "Step 6: Verify collaborative features UI exists"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-templates",
+    "depends_on": ["project-create"],
+    "description": "Project templates provide starting configurations",
+    "steps": [
+      "Step 1: Click 'New Project' button",
+      "Step 2: Verify template options appear",
+      "Step 3: Select 'Software Development' template",
+      "Step 4: Check template pre-configures settings",
+      "Step 5: Verify custom instructions are included",
+      "Step 6: Test creating project from custom template"
+    ],
+    "passes": false
+  },
+  {
+    "id": "voice-input-mock",
+    "depends_on": ["chat-send"],
+    "description": "Mock voice input functionality",
+    "steps": [
+      "Step 1: Click microphone button in input area",
+      "Step 2: Verify voice input modal appears",
+      "Step 3: Test start/stop recording buttons",
+      "Step 4: Check visual feedback during recording",
+      "Step 5: Verify text appears when 'recording' completes",
+      "Step 6: Test voice input settings"
+    ],
+    "passes": false
+  },
+  {
+    "id": "response-suggestions",
+    "depends_on": ["chat-stream"],
+    "description": "Response suggestions help continue conversation",
+    "steps": [
+      "Step 1: Receive assistant response",
+      "Step 2: Verify suggestion buttons appear below response",
+      "Step 3: Click on suggestion to continue",
+      "Step 4: Check suggestion populates input field",
+      "Step 5: Test multiple suggestion options",
+      "Step 6: Verify suggestions are context-relevant"
+    ],
+    "passes": false
+  },
+  {
+    "id": "related-prompts",
+    "depends_on": ["response-suggestions"],
+    "description": "Related prompts appear based on conversation context",
+    "steps": [
+      "Step 1: Have conversation on specific topic",
+      "Step 2: Check related prompts section appears",
+      "Step 3: Verify prompts are relevant to conversation",
+      "Step 4: Click related prompt to use",
+      "Step 5: Test prompt updates as conversation evolves",
+      "Step 6: Check prompt quality and relevance"
+    ],
+    "passes": false
+  },
+  {
+    "id": "language-preferences",
+    "depends_on": ["settings-modal-open"],
+    "description": "Language preferences affect interface text",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Language tab",
+      "Step 3: Select different language",
+      "Step 4: Apply settings",
+      "Step 5: Verify interface text changes language",
+      "Step 6: Test language persistence",
+      "Step 7: Check date/time formats follow language"
+    ],
+    "passes": false
+  },
+  {
+    "id": "privacy-settings",
+    "depends_on": ["settings-modal-open"],
+    "description": "Privacy settings control data handling",
+    "steps": [
+      "Step 1: Open settings modal",
+      "Step 2: Go to Privacy tab",
+      "Step 3: Configure data collection preferences",
+      "Step 4: Set conversation retention policy",
+      "Step 5: Configure analytics sharing",
+      "Step 6: Verify settings are applied",
+      "Step 7: Test privacy policy link"
+    ],
+    "passes": false
+  },
+  {
+    "id": "export-format-options",
+    "depends_on": ["conv-export-json"],
+    "description": "Multiple export formats available",
+    "steps": [
+      "Step 1: Right-click conversation",
+      "Step 2: Select 'Export'",
+      "Step 3: Verify multiple format options appear",
+      "Step 4: Test JSON format export",
+      "Step 5: Test Markdown format export",
+      "Step 6: Test PDF format export",
+      "Step 7: Verify all exports contain complete data"
+    ],
+    "passes": false
+  },
+  {
+    "id": "search-filters",
+    "depends_on": ["search-conversations"],
+    "description": "Search results can be filtered by various criteria",
+    "steps": [
+      "Step 1: Use command palette search",
+      "Step 2: Apply project filter",
+      "Step 3: Apply date range filter",
+      "Step 4: Apply model filter",
+      "Step 5: Test multiple filters combined",
+      "Step 6: Verify filter results are accurate",
+      "Step 7: Test filter persistence"
+    ],
+    "passes": false
+  },
+  {
+    "id": "advanced-search-operators",
+    "depends_on": ["search-conversations"],
+    "description": "Advanced search operators refine results",
+    "steps": [
+      "Step 1: Use search with quotes for exact phrase",
+      "Step 2: Test OR operator for multiple terms",
+      "Step 3: Test - operator to exclude terms",
+      "Step 4: Use project: operator to search specific project",
+      "Step 5: Test date: operator for time-based search",
+      "Step 6: Verify complex queries work correctly"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-duplicate-with-branch",
+    "depends_on": ["conversation-branching"],
+    "description": "Duplicating conversation creates branch point",
+    "steps": [
+      "Step 1: Right-click conversation",
+      "Step 2: Select 'Duplicate with branch'",
+      "Step 3: Verify duplicate links to original",
+      "Step 4: Check branch relationship is maintained",
+      "Step 5: Test navigating between branches",
+      "Step 6: Verify branch metadata is preserved"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-share",
+    "depends_on": ["artifact-download"],
+    "description": "Artifacts can be shared independently",
+    "steps": [
+      "Step 1: Generate code artifact",
+      "Step 2: Click share button in artifact panel",
+      "Step 3: Verify share link generated",
+      "Step 4: Test opening share link",
+      "Step 5: Check artifact displays in isolation",
+      "Step 6: Verify sharing settings work"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-fork",
+    "depends_on": ["artifact-edit"],
+    "description": "Artifacts can be forked and modified",
+    "steps": [
+      "Step 1: Generate code artifact",
+      "Step 2: Click fork button in artifact panel",
+      "Step 3: Verify fork creates copy",
+      "Step 4: Make changes to forked artifact",
+      "Step 5: Check original artifact remains unchanged",
+      "Step 6: Test fork relationship tracking"
+    ],
+    "passes": false
+  },
+  {
+    "id": "code-execution-mock",
+    "depends_on": ["artifact-code-viewer"],
+    "description": "Mock code execution environment",
+    "steps": [
+      "Step 1: Generate executable code artifact",
+      "Step 2: Click run button in artifact panel",
+      "Step 3: Verify execution interface appears",
+      "Step 4: Test code execution output display",
+      "Step 5: Check error handling for invalid code",
+      "Step 6: Test execution with different languages"
+    ],
+    "passes": false
+  },
+  {
+    "id": "artifact-comparison",
+    "depends_on": ["artifact-versioning"],
+    "description": "Different artifact versions can be compared",
+    "steps": [
+      "Step 1: Create multiple versions of artifact",
+      "Step 2: Click compare button in version selector",
+      "Step 3: Verify side-by-side comparison view",
+      "Step 4: Check differences are highlighted",
+      "Step 5: Test comparison between distant versions",
+      "Step 6: Verify comparison controls work"
+    ],
+    "passes": false
+  },
+  {
+    "id": "project-analytics",
+    "depends_on": ["project-create"],
+    "description": "Project analytics show detailed usage statistics",
+    "steps": [
+      "Step 1: Create project and use it extensively",
+      "Step 2: Open project analytics dashboard",
+      "Step 3: Check conversation count over time",
+      "Step 4: Verify token usage breakdown",
+      "Step 5: Test member activity statistics",
+      "Step 6: Check project performance metrics"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-history-search",
+    "depends_on": ["search-conversations"],
+    "description": "Search within single conversation history",
+    "steps": [
+      "Step 1: Open conversation with long history",
+      "Step 2: Use conversation-specific search",
+      "Step 3: Type search term",
+      "Step 4: Verify matching messages are highlighted",
+      "Step 5: Test navigation between search results",
+      "Step 6: Check search context is preserved"
+    ],
+    "passes": false
+  },
+  {
+    "id": "bulk-conversation-actions",
+    "depends_on": ["conv-create-new"],
+    "description": "Bulk actions on multiple conversations",
+    "steps": [
+      "Step 1: Select multiple conversations with Ctrl+Click",
+      "Step 2: Right-click and select bulk action",
+      "Step 3: Test bulk delete with confirmation",
+      "Step 4: Test bulk move to folder",
+      "Step 5: Test bulk archive,
+      "Step 6: Verify all selected items processed"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-bookmarks",
+    "depends_on": ["chat-stream"],
+    "description": "Important messages can be bookmarked",
+    "steps": [
+      "Step 1: Find important message in conversation",
+      "Step 2: Click bookmark icon on message",
+      "Step 3: Verify bookmark indicator appears",
+      "Step 4: Test bookmarking multiple messages",
+      "Step 5: Check bookmarks list in conversation",
+      "Step 6: Test navigation to bookmarked messages"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-summary",
+    "depends_on": ["chat-stream"],
+    "description": "Conversation can be automatically summarized",
+    "steps": [
+      "Step 1: Have long conversation with many topics",
+      "Step 2: Click summarize button",
+      "Step 3: Verify AI-generated summary appears",
+      "Step 4: Check summary covers key points",
+      "Step 5: Test summary editing capability",
+      "Step 6: Verify summary saves with conversation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "smart-prompts",
+    "depends_on": ["prompt-library-create"],
+    "description": "Smart prompts adapt to context",
+    "steps": [
+      "Step 1: Use prompt from library",
+      "Step 2: Verify prompt adapts to current context",
+      "Step 3: Test variable substitution in prompts",
+      "Step 4: Check prompt enhances with conversation history",
+      "Step 5: Test smart prompt suggestions",
+      "Step 6: Verify prompt quality improves with use"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-tags",
+    "depends_on": ["conv-create-new"],
+    "description": "Conversations can be tagged for organization",
+    "steps": [
+      "Step 1: Right-click conversation",
+      "Step 2: Select 'Add tags'",
+      "Step 3: Enter tag names",
+      "Step 4: Verify tags appear on conversation",
+      "Step 5: Test filtering conversations by tags",
+      "Step 6: Check tag management in settings"
+    ],
+    "passes": false
+  },
+  {
+    "id": "auto-categorization",
+    "depends_on": ["conversation-tags"],
+    "description": "Conversations are automatically categorized",
+    "steps": [
+      "Step 1: Have conversation on specific topic",
+      "Step 2: Verify automatic category is suggested",
+      "Step 3: Test accepting suggested category",
+      "Step 4: Check categorization accuracy",
+      "Step 5: Test manual category override",
+      "Step 6: Verify category suggestions improve over time"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-linking",
+    "depends_on": ["conv-create-new"],
+    "description": "Related conversations can be linked",
+    "steps": [
+      "Step 1: Right-click conversation",
+      "Step 2: Select 'Link to conversation'",
+      "Step 3: Choose related conversation",
+      "Step 4: Verify link indicator appears",
+      "Step 5: Test navigating between linked conversations",
+      "Step 6: Check bidirectional linking works"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-merge",
+    "depends_on": ["conversation-linking"],
+    "description": "Related conversations can be merged",
+    "steps": [
+      "Step 1: Link two related conversations",
+      "Step 2: Select merge option",
+      "Step 3: Verify merge preview shows combined content",
+      "Step 4: Confirm merge",
+      "Step 5: Check merged conversation maintains order",
+      "Step 6: Verify original conversations archived"
+    ],
+    "passes": false
+  },
+  {
+    "id": "real-time-collaboration-mock",
+    "depends_on": ["team-workspaces-mock"],
+    "description": "Mock real-time collaboration features",
+    "steps": [
+      "Step 1: Open shared project",
+      "Step 2: Simulate other user typing indicator",
+      "Step 3: Test mock presence indicators",
+      "Step 4: Check shared cursor positions (mock)",
+      "Step 5: Test conflict resolution UI",
+      "Step 6: Verify collaboration UI elements"
+    ],
+    "passes": false
+  },
+  {
+    "id": "advanced-debug-mode",
+    "depends_on": ["settings-modal-open"],
+    "description": "Advanced debug mode for development",
+    "steps": [
+      "Step 1: Enable debug mode in settings",
+      "Step 2: Verify debug panel appears",
+      "Step 3: Check API request/response logging",
+      "Step 4: Test performance monitoring display",
+      "Step 5: Verify error stack traces visible",
+      "Step 6: Test debug tools and utilities"
+    ],
+    "passes": false
+  },
+  {
+    "id": "performance-optimization",
+    "depends_on": ["infinite-scroll-conversations"],
+    "description": "Interface remains performant with large datasets",
+    "steps": [
+      "Step 1: Create 100+ conversations with messages",
+      "Step 2: Test sidebar scrolling performance",
+      "Step 3: Check chat rendering speed",
+      "Step 4: Verify search responsiveness",
+      "Step 5: Test memory usage remains reasonable",
+      "Step 6: Check UI doesn't become laggy"
+    ],
+    "passes": false
+  },
+  {
+    "id": "offline-indicator",
+    "depends_on": ["error-handling-network"],
+    "description": "Offline status indicator shows connectivity",
+    "steps": [
+      "Step 1: Disconnect network connection",
+      "Step 2: Verify offline indicator appears",
+      "Step 3: Check appropriate offline messaging",
+      "Step 4: Reconnect network",
+      "Step 5: Verify online status returns",
+      "Step 6: Test queued message delivery on reconnection"
+    ],
+    "passes": false
+  },
+  {
+    "id": "system-prompt-override",
+    "depends_on": ["custom-instructions-global"],
+    "description": "System prompt can be overridden per conversation",
+    "steps": [
+      "Step 1: Start new conversation",
+      "Step 2: Click conversation settings",
+      "Step 3: Override system prompt for this conversation",
+      "Step 4: Send test message",
+      "Step 5: Verify response follows custom system prompt",
+      "Step 6: Test prompt override isolation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-import-from-chatgpt",
+    "depends_on": ["data-import"],
+    "description": "Import conversations from ChatGPT export",
+    "steps": [
+      "Step 1: Prepare ChatGPT export file",
+      "Step 2: Use import function",
+      "Step 3: Select ChatGPT format",
+      "Step 4: Verify import preview shows conversations",
+      "Step 5: Confirm import",
+      "Step 6: Check conversations appear correctly",
+      "Step 7: Test message formatting preservation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-import-from-claude",
+    "depends_on": ["data-import"],
+    "description": "Import conversations from Claude.ai export",
+    "steps": [
+      "Step 1: Prepare Claude.ai export file",
+      "Step 2: Use import function",
+      "Step 3: Select Claude format",
+      "Step 4: Verify import preview works",
+      "Step 5: Confirm import",
+      "Step 6: Check conversations and artifacts import",
+      "Step 7: Verify metadata preservation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "custom-model-endpoints",
+    "depends_on": ["api-key-management"],
+    "description": "Support for custom model endpoints",
+    "steps": [
+      "Step 1: Open API settings",
+      "Step 2: Configure custom endpoint URL",
+      "Step 3: Set endpoint authentication",
+      "Step 4: Test endpoint connectivity",
+      "Step 5: Verify custom model appears in selector",
+      "Step 6: Test conversation using custom endpoint"
+    ],
+    "passes": false
+  },
+  {
+    "id": "plugin-system-mock",
+    "depends_on": ["settings-modal-open"],
+    "description": "Mock plugin system for extensibility",
+    "steps": [
+      "Step 1: Open plugins section in settings",
+      "Step 2: Browse available plugins",
+      "Step 3: Install mock plugin",
+      "Step 4: Verify plugin appears in interface",
+      "Step 5: Test plugin functionality",
+      "Step 6: Check plugin configuration options"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-restore",
+    "depends_on": ["conv-delete"],
+    "description": "Deleted conversations can be restored",
+    "steps": [
+      "Step 1: Delete conversation",
+      "Step 2: Open trash/recycle bin section",
+      "Step 3: Find deleted conversation",
+      "Step 4: Click restore button",
+      "Step 5: Verify conversation returns to original location",
+      "Step 6: Check conversation data is intact"
+    ],
+    "passes": false
+  },
+  {
+    "id": "backup-restore",
+    "depends_on": ["data-export-all"],
+    "description": "Application settings and data can be backed up",
+    "steps": [
+      "Step 1: Create backup from settings",
+      "Step 2: Verify backup file contains all data",
+      "Step 3: Reset application to clean state",
+      "Step 4: Restore from backup file",
+      "Step 5: Check all conversations are restored",
+      "Step 6: Verify settings and preferences restored"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-analytics-detailed",
+    "depends_on": ["conversation-analytics"],
+    "description": "Detailed conversation analytics and insights",
+    "steps": [
+      "Step 1: Use application extensively over time",
+      "Step 2: Open detailed analytics dashboard",
+      "Step 3: Check conversation length distribution",
+      "Step 4: Verify topic analysis and trends",
+      "Step 5: Test sentiment analysis display",
+      "Step 6: Check productivity metrics"
+    ],
+    "passes": false
+  },
+  {
+    "id": "integration-calendar",
+    "depends_on": ["conversation-bookmarks"],
+    "description": "Calendar integration for scheduled conversations",
+    "steps": [
+      "Step 1: Bookmark important conversation",
+      "Step 2: Click schedule follow-up button",
+      "Step 3: Select date and time",
+      "Step 4: Verify reminder is set",
+      "Step 5: Check calendar integration options",
+      "Step 6: Test notification functionality"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-templates-system",
+    "depends_on": ["conversation-templates"],
+    "description": "Advanced conversation template system",
+    "steps": [
+      "Step 1: Create conversation template with variables",
+      "Step 2: Save template to library",
+      "Step 3: Use template with custom variable values",
+      "Step 4: Verify template populates correctly",
+      "Step 5: Test template inheritance",
+      "Step 6: Check template versioning"
+    ],
+    "passes": false
+  },
+  {
+    "id": "ai-powered-features",
+    "depends_on": ["conversation-summary"],
+    "description": "AI-powered features for enhanced experience",
+    "steps": [
+      "Step 1: Test AI conversation suggestions",
+      "Step 2: Verify smart auto-completion in input",
+      "Step 3: Check AI-powered search results",
+      "Step 4: Test intelligent categorization",
+      "Step 5: Verify predictive text suggestions",
+      "Step 6: Check AI assistance features"
+    ],
+    "passes": false
+  },
+  {
+    "id": "advanced-security",
+    "depends_on": ["privacy-settings"],
+    "description": "Advanced security features and encryption",
+    "steps": [
+      "Step 1: Enable conversation encryption",
+      "Step 2: Set up two-factor authentication (mock)",
+      "Step 3: Configure session security settings",
+      "Step 4: Test data encryption indicators",
+      "Step 5: Check security audit log",
+      "Step 6: Verify secure deletion options"
+    ],
+    "passes": false
+  },
+  {
+    "id": "custom-themes",
+    "depends_on": ["theme-dark-mode"],
+    "description": "Custom theme creation and import",
+    "steps": [
+      "Step 1: Open theme customization in settings",
+      "Step 2: Create custom color scheme",
+      "Step 3: Apply custom theme",
+      "Step 4: Test theme export functionality",
+      "Step 5: Import theme from file",
+      "Step 6: Verify theme applies correctly"
+    ],
+    "passes": false
+  },
+  {
+    "id": "api-documentation",
+    "depends_on": ["settings-modal-open"],
+    "description": "Built-in API documentation",
+    "steps": [
+      "Step 1: Open API documentation from help menu",
+      "Step 2: Verify documentation is comprehensive",
+      "Step 3: Test code examples are copyable",
+      "Step 4: Check documentation is searchable",
+      "Step 5: Test API endpoint testing tools",
+      "Step 6: Verify documentation stays current"
+    ],
+    "passes": false
+  },
+  {
+    "id": "advanced-export-options",
+    "depends_on": ["export-format-options"],
+    "description": "Advanced export options and customization",
+    "steps": [
+      "Step 1: Open advanced export dialog",
+      "Step 2: Select custom date range",
+      "Step 3: Choose specific data types to export",
+      "Step 4: Configure export format settings",
+      "Step 5: Test batch export of multiple conversations",
+      "Step 6: Verify export customization options"
+    ],
+    "passes": false
+  },
+  {
+    "id": "system-integration",
+    "depends_on": ["integration-calendar"],
+    "description": "Integration with external systems",
+    "steps": [
+      "Step 1: Configure external service integration",
+      "Step 2: Test webhook configuration",
+      "Step 3: Verify data synchronization",
+      "Step 4: Check integration status indicators",
+      "Step 5: Test integration notifications",
+      "Step 6: Verify integration settings persist"
+    ],
+    "passes": false
+  },
+  {
+    "id": "accessibility-advanced",
+    "depends_on": ["accessibility-screen-reader"],
+    "description": "Advanced accessibility features",
+    "steps": [
+      "Step 1: Test voice control navigation",
+      "Step 2: Verify screen reader optimization",
+      "Step 3: Check braille display support",
+      "Step 4: Test switch navigation",
+      "Step 5: Verify colorblind-friendly options",
+      "Step 6: Check accessibility testing tools"
+    ],
+    "passes": false
+  },
+  {
+    "id": "performance-monitoring",
+    "depends_on": ["advanced-debug-mode"],
+    "description": "Real-time performance monitoring dashboard",
+    "steps": [
+      "Step 1: Open performance monitoring panel",
+      "Step 2: Check memory usage display",
+      "Step 3: Verify CPU usage monitoring",
+      "Step 4: Test network request tracking",
+      "Step 5: Check render performance metrics",
+      "Step 6: Verify performance alerts system"
+    ],
+    "passes": false
+  },
+  {
+    "id": "beta-features",
+    "depends_on": ["settings-modal-open"],
+    "description": "Beta features toggle and testing",
+    "steps": [
+      "Step 1: Enable beta features in settings",
+      "Step 2: Test experimental UI elements",
+      "Step 3: Check beta feature indicators",
+      "Step 4: Verify feedback collection system",
+      "Step 5: Test beta feature rollback",
+      "Step 6: Check beta feature documentation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "multi-language-support-advanced",
+    "depends_on": ["language-preferences"],
+    "description": "Advanced multi-language support",
+    "steps": [
+      "Step 1: Test right-to-left language support",
+      "Step 2: Verify font switching for different languages",
+      "Step 3: Test mixed language conversations",
+      "Step 4: Check date/time localization",
+      "Step 5: Test number formatting localization",
+      "Step 6: Verify language-specific UI adaptations"
+    ],
+    "passes": false
+  },
+  {
+    "id": "conversation-workflow",
+    "depends_on": ["conversation-templates-system"],
+    "description": "Conversation workflow automation",
+    "steps": [
+      "Step 1: Create conversation workflow template",
+      "Step 2: Define workflow steps and conditions",
+      "Step 3: Test automated prompt progression",
+      "Step 4: Verify conditional branching works",
+      "Step 5: Check workflow completion handling",
+      "Step 6: Test workflow analytics and reporting"
+    ],
+    "passes": false
+  },
+  {
+    "id": "enterprise-features",
+    "depends_on": ["team-workspaces-mock"],
+    "description": "Enterprise-grade features and controls",
+    "steps": [
+      "Step 1: Configure enterprise security policies",
+      "Step 2: Test user role management",
+      "Step 3: Verify audit logging functionality",
+      "Step 4: Check compliance reporting tools",
+      "Step 5: Test bulk user management",
+      "Step 6: Verify enterprise integration options"
+    ],
+    "passes": false
+  },
+  {
+    "id": "ai-assistant-features",
+    "depends_on": ["ai-powered-features"],
+    "description": "AI assistant features for productivity",
+    "steps": [
+      "Step 1: Test AI-powered conversation suggestions",
+      "Step 2: Verify intelligent task automation",
+      "Step 3: Check AI-assisted content organization",
+      "Step 4: Test predictive conversation starters",
+      "Step 5: Verify AI-powered search enhancement",
+      "Step 6: Check AI learning and adaptation"
+    ],
+    "passes": false
+  },
+  {
+    "id": "data-visualization",
+    "depends_on": ["conversation-analytics-detailed"],
+    "description": "Advanced data visualization dashboards",
+    "steps": [
+      "Step 1: Open analytics dashboard",
+      "Step 2: Check interactive charts and graphs",
+      "Step 3: Test data filtering and drill-down",
+      "Step 4: Verify exportable visualizations",
+      "Step 5: Check real-time data updates",
+      "Step 6: Test customizable dashboard layouts"
+    ],
+    "passes": false
+  },
+  {
+    "id": "mobile-app-features",
+    "depends_on": ["responsive-mobile"],
+    "description": "Mobile-specific app features",
+    "steps": [
+      "Step 1: Test push notification settings",
+      "Step 2: Verify offline mode functionality",
+      "Step 3: Check mobile-specific gestures",
+      "Step 4: Test background sync capabilities",
+      "Step 5: Verify mobile-optimized UI elements",
+      "Step 6: Check device integration features"
+    ],
+    "passes": false
+  }
+]

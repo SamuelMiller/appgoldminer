@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% from "metrics_grid.html" import metrics_grid %}
+{% from "error_state.html" import error_state %}
+{% from "goldmine_banner.html" import goldmine_banner %}
+{% from "ai_summary_card.html" import ai_summary_card %}
+{% from "review_card.html" import review_card %}
+
+{% block title %}{{ app.title if app else "App Not Found" }} — AppGoldMiner{% endblock %}
+
+{% from "navbar.html" import navbar %}
+{% block navbar %}
+{{ navbar('detail', from_search=from_search) }}
+{% endblock %}
+
+{% block content %}
+{% if app %}
+<main class="max-w-7xl mx-auto pt-24 pb-12 px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+    <!-- Sticky Sidebar -->
+    <aside class="lg:col-span-4 relative">
+        <div class="sticky top-24 space-y-6">
+            <!-- App Hero Card -->
+            <div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+                <div class="flex items-start justify-between mb-6">
+                    <img alt="{{ app.title }} icon" class="w-24 h-24 rounded-2xl shadow-md object-cover border-2 border-white dark:border-gray-700" src="{{ app.icon }}" loading="lazy"/>
+                    <span class="bg-gray-100 dark:bg-gray-800 text-xs font-semibold px-3 py-1 rounded-full text-text-muted">{{ app.genre }}</span>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white leading-tight mb-1">{{ app.title }}</h1>
+                <span class="text-primary text-sm font-medium mb-6 block">by {{ app.developer }}</span>
+
+                {% if app.is_goldmine %}
+                {{ goldmine_banner() }}
+                {% endif %}
+
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+                        <div class="text-xs text-text-muted mb-1">Rating</div>
+                        <div class="flex items-center gap-1">
+                            <span class="text-xl font-bold {{ 'text-danger' if app.score < 3.5 else 'text-gray-900 dark:text-white' }}">{{ format_rating(app.score) }}</span>
+                            <span class="material-icons-round text-base text-primary">star</span>
+                        </div>
+                        <div class="text-[10px] text-gray-400">{{ format_review_count(app.reviews) }}</div>
+                    </div>
+                    <div class="bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-100 dark:border-gray-800">
+                        <div class="text-xs text-text-muted mb-1">Downloads</div>
+                        <div class="flex items-center gap-1">
+                            <span class="text-xl font-bold text-gray-900 dark:text-white">{{ format_installs(app.min_installs) }}</span>
+                            <span class="material-icons-round text-base text-green-500">trending_up</span>
+                        </div>
+                        <div class="text-[10px] text-gray-400">{{ app.genre }}</div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3">
+                    <a href="{{ app.url }}" target="_blank" rel="noopener" class="flex-1 bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors shadow-sm shadow-primary/30 flex justify-center items-center gap-2">
+                        <span class="material-icons-round text-sm">open_in_new</span>
+                        Play Store
+                    </a>
+                    <button id="share-btn" class="p-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-500 transition-colors">
+                        <span class="material-icons-round">share</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Summary Card -->
+            {{ ai_summary_card() }}
+        </div>
+    </aside>
+
+    <!-- Right Feed (Pain Point Analysis) -->
+    <section class="lg:col-span-8 flex flex-col gap-6">
+        <!-- Feed Header -->
+        <div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    Negative Reviews Feed
+                    <span class="bg-danger/10 text-danger text-xs px-2 py-0.5 rounded-full font-bold">1-2 Stars</span>
+                </h2>
+                <p class="text-sm text-text-muted mt-1">Showing critical reviews to identify pain points</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="relative">
+                    <select id="review-sort" class="appearance-none bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 text-sm rounded-lg py-2 pl-3 pr-8 focus:ring-2 focus:ring-primary focus:border-transparent outline-none cursor-pointer">
+                        <option value="newest">Most Recent</option>
+                        <option value="most_relevant">Most Relevant</option>
+                    </select>
+                    <span class="material-icons-round absolute right-2 top-2.5 text-gray-400 pointer-events-none text-base">expand_more</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Cards -->
+        <div id="reviews-feed" class="space-y-4">
+            {% for review in reviews %}
+            {{ review_card(review) }}
+            {% endfor %}
+
+            {% if reviews|length == 0 %}
+            <div class="bg-surface-light dark:bg-surface-dark rounded-xl p-12 shadow-sm border border-gray-100 dark:border-gray-800 text-center">
+                <span class="material-icons-round text-4xl text-gray-300 mb-4">rate_review</span>
+                <p class="text-gray-500">No negative reviews found for this app.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Load More Reviews -->
+        {% if reviews|length >= 10 %}
+        <div class="flex justify-center mt-4 pb-8">
+            <button id="load-more-reviews" class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-text-main dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium shadow-sm" data-page="1" data-app-id="{{ app.app_id }}">
+                Load More Reviews
+            </button>
+        </div>
+        {% endif %}
+    </section>
+</main>
+
+<!-- Mobile FAB -->
+<a href="{{ app.url }}" target="_blank" rel="noopener" class="fixed bottom-6 right-6 lg:hidden bg-primary text-white p-4 rounded-full shadow-lg shadow-primary/40 z-50">
+    <span class="material-icons-round">open_in_new</span>
+</a>
+{% else %}
+<main class="max-w-4xl mx-auto pt-24 pb-12 px-6">
+    {{ error_state("App not found", "/") }}
+</main>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if app %}
+<script>
+    window.AGM_APP_ID = {{ app.app_id|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+{% endif %}
+{% endblock %}

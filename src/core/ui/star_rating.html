@@ -1,0 +1,13 @@
+{% macro render_stars(score, size="text-sm") %}
+{% set full = score | int %}
+{% set has_half = (score - full) >= 0.25 %}
+{% for i in range(full) %}
+<span class="material-icons-round {{ size }} text-primary">star</span>
+{% endfor %}
+{% if has_half %}
+<span class="material-icons-round {{ size }} text-primary">star_half</span>
+{% endif %}
+{% for i in range(5 - full - (1 if has_half else 0)) %}
+<span class="material-icons-round {{ size }} text-gray-200 dark:text-gray-700">star</span>
+{% endfor %}
+{% endmacro %}

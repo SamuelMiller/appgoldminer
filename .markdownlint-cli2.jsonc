@@ -1,0 +1,11 @@
+{
+	"config": {
+		"MD033": false,
+		"MD013": false,
+		"MD041": false,
+		"MD060": {
+			"style": "any"
+		}
+	},
+	"ignores": [".claude/plans", ".claude/projects", "C:/Users/Computer/.claude"]
+}

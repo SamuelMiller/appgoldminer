@@ -1,0 +1,26 @@
+{% from "star_rating.html" import render_stars %}
+
+{% macro review_card(review) %}
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md">
+    <div class="flex justify-between items-start mb-4">
+        <div class="flex items-center gap-3">
+            {% if review.avatar %}
+            <img alt="{{ review.username }}" class="w-10 h-10 rounded-full object-cover border border-gray-100 dark:border-gray-700" src="{{ review.avatar }}" loading="lazy"/>
+            {% else %}
+            <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-500 font-bold text-sm">
+                <span class="material-icons-round text-lg">person</span>
+            </div>
+            {% endif %}
+            <div>
+                <div class="text-sm font-bold text-gray-900 dark:text-white">{{ review.username }}</div>
+                <div class="text-xs text-text-muted">{{ review.app_version if review.app_version else "" }}</div>
+            </div>
+        </div>
+        <span class="text-xs text-text-muted">{{ format_date(review.date) }}</span>
+    </div>
+    <div class="flex items-center gap-1 mb-3">
+        {{ render_stars(review.score) }}
+    </div>
+    <p class="text-text-main dark:text-gray-300 text-base leading-relaxed">{{ review.content }}</p>
+</div>
+{% endmacro %}

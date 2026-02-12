@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AppGoldMiner - Market Opportunity Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59f0a",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221c10",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d261a",
+                        "muted-light": "#e5e0d8",
+                        "muted-dark": "#3a3224",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                    boxShadow: {
+                        'glow': '0 0 15px -3px rgba(245, 159, 10, 0.3)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .goldmine-card {
+            background: linear-gradient(145deg, rgba(255,255,255,1) 0%, rgba(255,250,240,1) 100%);
+        }
+        .dark .goldmine-card {
+            background: linear-gradient(145deg, rgba(45,38,26,1) 0%, rgba(58,50,36,1) 100%);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        .dark .shimmer {
+            background: linear-gradient(90deg, #3a3224 25%, #4a4030 50%, #3a3224 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 antialiased min-h-screen flex flex-col transition-colors duration-300">
+<!-- Navbar -->
+<nav class="sticky top-0 z-40 w-full bg-surface-light/90 dark:bg-surface-dark/90 backdrop-blur-md border-b border-primary/10 dark:border-primary/5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo -->
+<div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white shadow-glow">
+<span class="material-icons-round text-2xl">diamond</span>
+</div>
+<span class="font-bold text-xl tracking-tight">AppGoldMiner</span>
+</div>
+<!-- Search Bar (Read-only representation for this view) -->
+<div class="hidden md:flex flex-1 max-w-lg mx-8 relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-icons-round text-gray-400">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg leading-5 bg-gray-50 dark:bg-background-dark text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm transition-shadow shadow-sm group-hover:shadow-md" placeholder="Search for app ideas..." type="text" value="Fitness Tracker"/>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons-round">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
+                        JD
+                    </div>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+<!-- Results Header & Controls -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<nav class="flex text-sm text-gray-500 dark:text-gray-400 mb-2">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="mx-2">/</span>
+<a class="hover:text-primary transition-colors" href="#">Search</a>
+<span class="mx-2">/</span>
+<span class="text-gray-800 dark:text-gray-200 font-medium">Results</span>
+</nav>
+<h1 class="text-3xl font-extrabold text-gray-900 dark:text-white">
+                    Results for <span class="text-primary">"Fitness Tracker"</span>
+</h1>
+<p class="mt-2 text-gray-600 dark:text-gray-400">Found 4 potential goldmines out of 128 apps analyzed.</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- Goldmine Filter Toggle -->
+<label class="flex items-center cursor-pointer select-none group bg-white dark:bg-surface-dark px-4 py-2 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:border-primary/50 transition-all">
+<div class="relative">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="block w-12 h-7 bg-gray-200 dark:bg-gray-700 rounded-full peer-checked:bg-primary transition-colors"></div>
+<div class="dot absolute left-1 top-1 bg-white w-5 h-5 rounded-full transition-transform peer-checked:translate-x-5 flex items-center justify-center">
+<span class="material-icons-round text-[10px] text-primary opacity-0 peer-checked:opacity-100 transition-opacity">auto_awesome</span>
+</div>
+</div>
+<div class="ml-3 flex flex-col">
+<span class="text-sm font-bold text-gray-800 dark:text-gray-100 group-hover:text-primary transition-colors">Goldmine Filter</span>
+<span class="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Active</span>
+</div>
+</label>
+<!-- Export Button -->
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-50 dark:hover:bg-muted-dark hover:text-primary transition-all shadow-sm">
+<span class="material-icons-round text-sm">file_download</span>
+                    Export CSV
+                </button>
+</div>
+</header>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: GOLDMINE (Opportunity) -->
+<div class="relative group goldmine-card rounded-xl p-5 border-2 border-primary/30 hover:border-primary shadow-card hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+<!-- Badge -->
+<div class="absolute -top-3 -right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1 z-10">
+<span class="material-icons-round text-sm">auto_awesome</span>
+                    GOLDMINE
+                </div>
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover bg-white" data-alt="Abstract colorful app icon for FitBuddy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR5b9TlUbB3QjJrXhvfeByYkUuHPhODs6MJU0PnxUFBiCM9vSle0FAgOj0-KrJkc2g_6tTQpySvykDaTNMsgrZ4FOVLWPBbK-XVJSbMzlrXz4euVO0VuZLTPWvIp4bQEUK4-muw9Lv9Tvm1k_VJG6zuPBmOj_6eSPkcI3__qtar8GeLYnhIrGZSCxoX32Yjawdie8iDc6-1Ym1b05N4cFFhjce2Y8v5CmO-m6nSa8nLDimm5Q_o9TvO9984RuD3giU31v7udnVKx5k"/>
+<button class="text-gray-400 hover:text-primary">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">FitBuddy Pro: Calorie Log</h3>
+<p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4">HealthDev Solutions Inc.</p>
+<!-- Metrics Grid -->
+<div class="bg-primary/5 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-primary/10">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-red-500 font-bold">
+<span class="material-icons-round text-sm">star</span>
+<span>2.4</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-primary/10 pl-3">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-800 dark:text-gray-100 font-bold">
+<span class="material-icons-round text-sm text-primary">download</span>
+<span>500k+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-500">1.2k reviews</span>
+<button class="text-xs font-bold text-primary hover:text-orange-600 flex items-center gap-1">
+                        View Analysis <span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: STANDARD (Not a Goldmine) -->
+<div class="relative group bg-gray-50 dark:bg-muted-dark/30 rounded-xl p-5 border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-300 opacity-80 hover:opacity-100">
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover grayscale opacity-80 bg-white" data-alt="Minimalist grey app icon for RunTrack" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs67EXuZnIwbbOafWwHsm3VpNcx_8XGEAI3axRALDHgxk9537Dlr03keTv2E2o4ovSCN26clNWiIstK4KOzOf0k7jMVR_gnkLJhwx-Emqgd3GimiQ3-KY4Ucrw02lgiO_kErmj_H3-LLZ-f_Gktoir_gl9fs7u5QrYExIWuedhshfoGVutDltJg5N1NSVQtgCaUrO2mc6HqoIDxfe5kRXhVy3o8W131k2yCupAbbINbNpv37wG8X3aYAbkdUKorzO-y5Wg3XuHFLg4"/>
+<button class="text-gray-300 hover:text-gray-500">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-700 dark:text-gray-300 leading-tight mb-1">RunTrack GPS</h3>
+<p class="text-xs font-medium text-gray-400 mb-4">Global Apps Ltd.</p>
+<!-- Metrics Grid -->
+<div class="bg-white/50 dark:bg-black/20 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-primary font-bold opacity-70">
+<span class="material-icons-round text-sm">star</span>
+<span>4.2</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-gray-200 dark:border-gray-700 pl-3">
+<span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-600 dark:text-gray-400 font-bold">
+<span class="material-icons-round text-sm">download</span>
+<span>1M+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-400">15k reviews</span>
+<span class="text-xs font-medium text-gray-400">High Satisfaction</span>
+</div>
+</div>
+<!-- Card 3: GOLDMINE (Opportunity) -->
+<div class="relative group goldmine-card rounded-xl p-5 border-2 border-primary/30 hover:border-primary shadow-card hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+<!-- Badge -->
+<div class="absolute -top-3 -right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1 z-10">
+<span class="material-icons-round text-sm">auto_awesome</span>
+                    GOLDMINE
+                </div>
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover bg-white" data-alt="Simple pedometer app icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPzG55L3-P7VuCVzJgWillwmIsgPA_U46cjZai2OLjJOGASUPQCFFNj4cbJWsRUjTnQ1Z32ef0NrpiDoi7X4WwIHNztga9LwvP4syGdNdFj0N9acY-RNxmC9kVpIe38hO5t3p9ain4FR5kOLhZKzdrPawUUjwed4H1rDxY_g0b7kOG0Qmx5jiyio75d1iwA6tCp1CZU1_JzUiuQ2fj9KGxCh2qMwcYO0oREThOhWZLlf4nJbV_ejKk0oO0oGEeZNPXUKs1QD9r5_F1"/>
+<button class="text-gray-400 hover:text-primary">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Daily Step Counter</h3>
+<p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4">Indie Dev Mike</p>
+<!-- Metrics Grid -->
+<div class="bg-primary/5 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-primary/10">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-red-500 font-bold">
+<span class="material-icons-round text-sm">star</span>
+<span>3.1</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-primary/10 pl-3">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-800 dark:text-gray-100 font-bold">
+<span class="material-icons-round text-sm text-primary">download</span>
+<span>250k+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-500">856 reviews</span>
+<button class="text-xs font-bold text-primary hover:text-orange-600 flex items-center gap-1">
+                        View Analysis <span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: STANDARD (Not a Goldmine) -->
+<div class="relative group bg-gray-50 dark:bg-muted-dark/30 rounded-xl p-5 border border-transparent hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-300 opacity-80 hover:opacity-100">
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover grayscale opacity-80 bg-white" data-alt="Purple lotus flower app icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr4obp-KLAkyOUoMPRZkuGQS2RJEafOMxFo7z3nnWIsuB3kdE7ZoVlLbX6texu30RwL2o3jttU4_N8q-Z3x6t7ox5r6MaWF5NpNlMvmoeIss9vRaQDGjVKrr_kIpz0e3tcHjgQlvqcg-5bUDEEEXd89kzR-wFkCF0XW22rXIX5h9Y0DQeDImVGRLd_7Ulwll0LfVmlUCnM2Tq1TujxlCvgFvD-gJAf188vmt2TfvSeUy4QHTPw4aBrI6hv7aBEjoUpVuwVSOtJekAO"/>
+<button class="text-gray-300 hover:text-gray-500">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-700 dark:text-gray-300 leading-tight mb-1">Yoga Max: Home Studio</h3>
+<p class="text-xs font-medium text-gray-400 mb-4">Zen Master Apps</p>
+<!-- Metrics Grid -->
+<div class="bg-white/50 dark:bg-black/20 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-primary font-bold opacity-70">
+<span class="material-icons-round text-sm">star</span>
+<span>4.8</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-gray-200 dark:border-gray-700 pl-3">
+<span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-600 dark:text-gray-400 font-bold">
+<span class="material-icons-round text-sm">download</span>
+<span>100k+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-400">5.2k reviews</span>
+<span class="text-xs font-medium text-gray-400">High Satisfaction</span>
+</div>
+</div>
+<!-- Card 5: Skeleton Loader (Demonstration) -->
+<div class="relative rounded-xl p-5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+<div class="flex items-start justify-between mb-4">
+<div class="w-16 h-16 rounded-2xl shimmer"></div>
+</div>
+<div class="h-6 w-3/4 shimmer rounded mb-2"></div>
+<div class="h-4 w-1/2 shimmer rounded mb-4"></div>
+<div class="rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-gray-100 dark:border-gray-700">
+<div class="flex flex-col gap-1">
+<div class="h-3 w-10 shimmer rounded"></div>
+<div class="h-5 w-8 shimmer rounded"></div>
+</div>
+<div class="flex flex-col gap-1 pl-3 border-l border-gray-100 dark:border-gray-700">
+<div class="h-3 w-10 shimmer rounded"></div>
+<div class="h-5 w-16 shimmer rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="h-3 w-20 shimmer rounded"></div>
+</div>
+</div>
+<!-- Card 6: Skeleton Loader (Demonstration) -->
+<div class="relative rounded-xl p-5 border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+<div class="flex items-start justify-between mb-4">
+<div class="w-16 h-16 rounded-2xl shimmer"></div>
+</div>
+<div class="h-6 w-2/3 shimmer rounded mb-2"></div>
+<div class="h-4 w-1/3 shimmer rounded mb-4"></div>
+<div class="rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-gray-100 dark:border-gray-700">
+<div class="flex flex-col gap-1">
+<div class="h-3 w-10 shimmer rounded"></div>
+<div class="h-5 w-8 shimmer rounded"></div>
+</div>
+<div class="flex flex-col gap-1 pl-3 border-l border-gray-100 dark:border-gray-700">
+<div class="h-3 w-10 shimmer rounded"></div>
+<div class="h-5 w-16 shimmer rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="h-3 w-20 shimmer rounded"></div>
+</div>
+</div>
+<!-- Card 7: GOLDMINE (Opportunity) -->
+<div class="relative group goldmine-card rounded-xl p-5 border-2 border-primary/30 hover:border-primary shadow-card hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+<!-- Badge -->
+<div class="absolute -top-3 -right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1 z-10">
+<span class="material-icons-round text-sm">auto_awesome</span>
+                    GOLDMINE
+                </div>
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover bg-white" data-alt="Green leaf icon for MealPlan app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyPFBim45sHfRxdQcVcL_XQ9AJ9IpX352JunZhGEOZwGl_HEeKbYUyeLuwKsoSMnJq0Zz5UZjscpefEKRXRS9suo-NvCXdkXTQkO7JRKslNVsUKqto7PUuK3eD1F3JbOIhpSpKZ9LFcm3AkkYMmeJVOjaA8_oDmRODuLN9J0sXTFMvcNgPlUTyRNQHZ2e2LIFMyW1fNaHAx92oYTimDtv-UCuHgZaw8e8G-pFsjByCMTLx7VC_oddRgoHUf1FUqbBFXCeCTWMKYeeg"/>
+<button class="text-gray-400 hover:text-primary">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">Keto Meal Planner</h3>
+<p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4">Nutrition Soft</p>
+<!-- Metrics Grid -->
+<div class="bg-primary/5 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-primary/10">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-red-500 font-bold">
+<span class="material-icons-round text-sm">star</span>
+<span>3.2</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-primary/10 pl-3">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-800 dark:text-gray-100 font-bold">
+<span class="material-icons-round text-sm text-primary">download</span>
+<span>1M+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-500">2.1k reviews</span>
+<button class="text-xs font-bold text-primary hover:text-orange-600 flex items-center gap-1">
+                        View Analysis <span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 8: GOLDMINE (Opportunity) -->
+<div class="relative group goldmine-card rounded-xl p-5 border-2 border-primary/30 hover:border-primary shadow-card hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1">
+<!-- Badge -->
+<div class="absolute -top-3 -right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1 z-10">
+<span class="material-icons-round text-sm">auto_awesome</span>
+                    GOLDMINE
+                </div>
+<div class="flex items-start justify-between mb-4">
+<img class="w-16 h-16 rounded-2xl shadow-sm object-cover bg-white" data-alt="Blue water droplet icon for hydration app" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALFmNjuNgCEuf9aVv-6nVrvilnRKxQt-X2C0oFkMKQ53u9vgU9OzdiPRcgJCs-R6YwNRTZIKsVjMs61PcWdMw8adrEp7LrvGNbc_gob2ywuzsj67cdrPaFPEoZWjk-kUF0GDdNxDceHSiMxHVVA_lKu1PbBT-RNt4SUVbUtacR9Pvr1LpaFaa9PRhJ79fv2YszZzaI2cydjy_hEZeZfdxyK6jHVzPJXY_YmXwt-sGtIRVgmfWTN0Fsm5IIjnCv-1e84nulfaaodyKZ"/>
+<button class="text-gray-400 hover:text-primary">
+<span class="material-icons-round">bookmark_border</span>
+</button>
+</div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">H2O Tracker &amp; Reminder</h3>
+<p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-4">App Works LLC</p>
+<!-- Metrics Grid -->
+<div class="bg-primary/5 rounded-lg p-3 grid grid-cols-2 gap-3 mb-4 border border-primary/10">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Rating</span>
+<div class="flex items-center gap-1 text-red-500 font-bold">
+<span class="material-icons-round text-sm">star</span>
+<span>2.9</span>
+</div>
+</div>
+<div class="flex flex-col border-l border-primary/10 pl-3">
+<span class="text-[10px] uppercase text-gray-500 font-semibold tracking-wider">Demand</span>
+<div class="flex items-center gap-1 text-gray-800 dark:text-gray-100 font-bold">
+<span class="material-icons-round text-sm text-primary">download</span>
+<span>100k+</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<span class="text-xs text-gray-500">430 reviews</span>
+<button class="text-xs font-bold text-primary hover:text-orange-600 flex items-center gap-1">
+                        View Analysis <span class="material-icons-round text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-12 flex justify-center">
+<button class="px-6 py-3 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl text-primary font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2">
+<span class="material-icons-round">refresh</span>
+                Load More Results
+            </button>
+</div>
+</main>
+<!-- Floating Feedback Action (Optional delight) -->
+<div class="fixed bottom-8 right-8 z-30">
+<button class="bg-primary hover:bg-orange-600 text-white p-4 rounded-full shadow-lg hover:shadow-glow transition-all transform hover:scale-110">
+<span class="material-icons-round text-xl">chat_bubble</span>
+</button>
+</div>
+</body></html>

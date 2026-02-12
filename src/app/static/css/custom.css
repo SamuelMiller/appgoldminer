@@ -1,0 +1,70 @@
+/* === AppGoldMiner Custom Styles === */
+
+/* Goldmine card gradient */
+.goldmine-card {
+	background: linear-gradient(
+		145deg,
+		rgba(255, 255, 255, 1) 0%,
+		rgba(255, 250, 240, 1) 100%
+	);
+}
+.dark .goldmine-card {
+	background: linear-gradient(
+		145deg,
+		rgba(45, 38, 26, 1) 0%,
+		rgba(58, 50, 36, 1) 100%
+	);
+}
+
+/* Shimmer loading animation */
+.shimmer {
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s infinite;
+}
+.dark .shimmer {
+	background: linear-gradient(90deg, #3a3224 25%, #4a4030 50%, #3a3224 75%);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Pattern grid background */
+.pattern-grid {
+	background-image: radial-gradient(
+		rgba(245, 159, 10, 0.15) 1px,
+		transparent 1px
+	);
+	background-size: 24px 24px;
+}
+
+/* Custom thin scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+	width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+	background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #e5e7eb;
+	border-radius: 20px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #4b5563;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+	display: none;
+}
+.scrollbar-hide {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}

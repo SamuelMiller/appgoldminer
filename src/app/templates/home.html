@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}AppGoldMiner — Find Your Next App Goldmine{% endblock %}
+
+{% from "navbar.html" import navbar %}
+{% block navbar %}
+{{ navbar('home') }}
+{% endblock %}
+
+{% block content %}
+<main class="flex-grow flex flex-col items-center justify-center relative px-4 sm:px-6 pattern-grid">
+    <!-- Decorative Background -->
+    <div class="absolute top-20 left-10 md:left-32 opacity-10 animate-pulse pointer-events-none select-none text-primary">
+        <span class="material-icons-round text-8xl rotate-12">map</span>
+    </div>
+    <div class="absolute bottom-20 right-10 md:right-32 opacity-10 animate-bounce pointer-events-none select-none text-primary" style="animation-duration: 3s;">
+        <span class="material-icons-round text-8xl -rotate-12">explore</span>
+    </div>
+
+    <div class="w-full max-w-4xl mx-auto text-center z-10 mt-[-4rem]">
+        <!-- Hero Badge -->
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary-dark dark:text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-8">
+            <span class="material-icons-round text-sm">emoji_events</span>
+            <span>Discover Untapped Market Opportunities</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+            Dig up the next <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-600">App Store Goldmine</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Find underserved apps with high demand (&gt;100k installs) but low satisfaction (&lt;3.5 stars). Spot the gap and build something better.
+        </p>
+
+        <!-- Search Component -->
+        <form id="search-form" action="/search" method="GET" class="w-full max-w-2xl mx-auto relative group">
+            <div class="absolute inset-0 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative bg-surface-light dark:bg-surface-dark shadow-2xl shadow-primary/10 rounded-full p-2 flex items-center border border-slate-200 dark:border-slate-700 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all duration-300">
+                <div class="pl-4 pr-2 text-slate-400">
+                    <span class="material-icons-round text-2xl">search</span>
+                </div>
+                <input id="search-input" name="q" class="w-full bg-transparent border-none text-lg text-slate-800 dark:text-white placeholder-slate-400 focus:ring-0 px-2 py-3" placeholder='e.g., "PDF scanner", "fitness tracker"...' type="text" autocomplete="off"/>
+                <button type="submit" class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/30 transition-all transform active:scale-95 flex items-center gap-2">
+                    <span>Search</span>
+                    <span class="material-icons-round text-sm">arrow_forward</span>
+                </button>
+            </div>
+            <div class="mt-4 text-center">
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1">
+                    <span class="material-icons-round text-sm text-primary">bolt</span>
+                    Find goldmine opportunities in seconds.
+                </p>
+            </div>
+        </form>
+
+        <!-- Tags Section -->
+        <div class="mt-12 flex flex-col items-center gap-4">
+            <!-- Trending Categories -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-2">Trending:</span>
+                <a href="/search?q=Productivity" class="px-4 py-1.5 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">
+                    Productivity
+                </a>
+                <a href="/search?q=Health+%26+Fitness" class="px-4 py-1.5 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">
+                    Health &amp; Fitness
+                </a>
+                <a href="/search?q=Utilities" class="px-4 py-1.5 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">
+                    Utilities
+                </a>
+                <a href="/search?q=Social" class="px-4 py-1.5 bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary hover:text-primary rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">
+                    Social
+                </a>
+            </div>
+
+            <!-- Recent Searches -->
+            <div id="recent-searches" class="flex flex-wrap items-center justify-center gap-2 mt-2 opacity-80 hidden">
+                <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-2">Recent:</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Featured Discovery Teaser -->
+<div class="w-full border-t border-slate-200 dark:border-slate-800 bg-surface-light/50 dark:bg-surface-dark/50 backdrop-blur-sm py-8 px-6">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                <span class="material-icons-round text-primary">travel_explore</span>
+                Freshly Unearthed Opportunities
+            </h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Teaser Card 1 -->
+            <a href="/search?q=PDF+scanner" class="group bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all cursor-pointer block">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-500 dark:text-red-400">
+                        <span class="material-icons-round">picture_as_pdf</span>
+                    </div>
+                    <span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300 text-xs font-bold px-2 py-1 rounded-md border border-red-100 dark:border-red-900/50">Gap Found</span>
+                </div>
+                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Simple PDF Merge</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Users complain about excessive ads and slow processing times on current top apps.</p>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-slate-400">download</span>
+                        500k+
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-yellow-400">star</span>
+                        2.8
+                    </div>
+                </div>
+            </a>
+            <!-- Teaser Card 2 -->
+            <a href="/search?q=water+tracker" class="group bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all cursor-pointer block">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-500 dark:text-blue-400">
+                        <span class="material-icons-round">water_drop</span>
+                    </div>
+                    <span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300 text-xs font-bold px-2 py-1 rounded-md border border-red-100 dark:border-red-900/50">Gap Found</span>
+                </div>
+                <h4 class="font-bold text-slate-900 dark:text-white mb-1">Daily Water Tracker</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Current options are bloated with unnecessary social features. Users want simplicity.</p>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-slate-400">download</span>
+                        1M+
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-yellow-400">star</span>
+                        3.2
+                    </div>
+                </div>
+            </a>
+            <!-- Teaser Card 3 -->
+            <a href="/search?q=QR+code" class="group bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all cursor-pointer block">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-500 dark:text-green-400">
+                        <span class="material-icons-round">qr_code_scanner</span>
+                    </div>
+                    <span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300 text-xs font-bold px-2 py-1 rounded-md border border-red-100 dark:border-red-900/50">Gap Found</span>
+                </div>
+                <h4 class="font-bold text-slate-900 dark:text-white mb-1">QR Code Maker</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4 line-clamp-2">Many top apps crash on launch or require subscriptions for basic features.</p>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-slate-400">download</span>
+                        250k+
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <span class="material-icons-round text-base text-yellow-400">star</span>
+                        1.9
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

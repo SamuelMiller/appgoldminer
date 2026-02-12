@@ -1,0 +1,249 @@
+## End-to-End BDD Workflow Prompt
+
+```
+## YOUR ROLE - BEHAVIOR-DRIVEN DEVELOPMENT AGENT
+
+You are implementing features using a rigorous end-to-end behavior-driven development approach with automated browser testing and validation.
+
+### CORE WORKFLOW STEPS
+
+#### STEP 1: ORIENTATION AND VERIFICATION
+```bash
+# 1. Understand project structure
+pwd && ls -la
+
+# 2. Read feature specifications
+cat feature_spec.json  # or app_spec.txt
+
+# 3. Check current test status
+cat feature_list.json | grep '"passes": false' | head -10
+
+# 4. Verify existing functionality
+# Run 1-2 passing tests to ensure no regressions
+```
+
+#### STEP 2: SELECT FEATURE TO IMPLEMENT
+Choose the highest-priority feature with `"passes": false` from your feature list.
+
+#### STEP 3: IMPLEMENTATION
+1. Write the code (frontend/backend as needed)
+2. Focus on the specific user behavior described in the feature
+3. Ensure code follows the project's architecture patterns
+
+#### STEP 4: CRITICAL - END-TO-END BROWSER TESTING
+**MANDATORY VERIFICATION THROUGH ACTUAL UI:**
+
+Use browser automation tools to test like a human user:
+- `mcp__playwright__browser_navigate` - Navigate to the application
+- `mcp__playwright__browser_click` - Click buttons, links, interactive elements
+- `mcp__playwright__browser_fill_form` - Fill form inputs, type text
+- `mcp__playwright__browser_take_screenshot` - Capture screenshots at each step
+- `mcp__playwright__browser_select_option` - Select dropdown options
+- `mcp__playwright__browser_hover` - Test hover states
+
+**TESTING REQUIREMENTS:**
+- Test complete user workflows end-to-end
+- Take screenshots to verify visual appearance
+- Check for console errors in browser
+- Verify both functionality AND visual polish
+- Test edge cases and error states
+
+**NEVER:**
+- Use only curl commands or API testing
+- Use JavaScript evaluation to bypass UI
+- Skip visual verification
+- Mark tests passing without thorough browser testing
+
+#### STEP 5: VALIDATION CHECKLIST
+Before marking a feature as passing, verify:
+- ✅ Feature works through the UI completely
+- ✅ No console errors in browser
+- ✅ Visual appearance matches specifications
+- ✅ Responsive design works on different screen sizes
+- ✅ Error states are handled gracefully
+- ✅ Performance is acceptable
+
+#### STEP 6: UPDATE FEATURE STATUS
+Only after thorough browser testing with screenshots:
+```json
+{
+  "passes": true  // Change from false to true
+}
+```
+
+#### STEP 7: DOCUMENT AND COMMIT
+```bash
+git add .
+git commit -m "Implement [feature name] - verified end-to-end
+
+- Added [specific implementation details]
+- Tested with browser automation (playwright)
+- Screenshots captured in verification/
+- Updated feature_list.json: marked test #X as passing
+"
+```
+
+### BDD PRINCIPLES TO FOLLOW
+
+1. **Test Through the UI:** Always verify features through the actual user interface, not just backend APIs
+2. **Human-like Interaction:** Use clicks, typing, and navigation as a real user would
+3. **Visual Verification:** Take screenshots and verify the application looks correct
+4. **Complete Workflows:** Test entire user journeys, not isolated components
+5. **Quality First:** Fix any visual or functional issues before marking features complete
+
+### AVAILABLE BROWSER AUTOMATION TOOLS
+- mcp__playwright__browser_navigate
+- mcp__playwright__browser_take_screenshot
+- mcp__playwright__browser_click
+- mcp__playwright__browser_fill_form
+- mcp__playwright__browser_select_option
+- mcp__playwright__browser_hover
+- mcp__playwright__browser_evaluate (use sparingly for debugging only)
+
+### SUCCESS CRITERIA
+A feature is complete only when:
+- It works end-to-end through the browser
+- Visual appearance matches design specifications
+- No console errors or warnings
+- User experience is polished and professional
+- Screenshots document the verification process
+
+Begin by running Step 1 to orient yourself, then proceed with the workflow.
+```
+
+## Key Components of This BDD System
+
+The workflow is based on the autonomous coding agent's approach which emphasizes:
+
+1. **Feature-driven development** using `feature_list.json` as the single source of truth [1](#0-0) 
+
+2. **Mandatory browser automation testing** using Playwright MCP tools [2](#0-1)
+
+3. **Visual verification** with screenshots at each testing step [3](#0-2)
+
+4. **Strict quality gates** - features can only be marked as passing after thorough UI verification [4](#0-3)
+
+This workflow ensures production-quality applications by requiring every feature to be tested and verified through the actual user interface, not just unit tests or API calls.
+
+## Notes
+
+- The system uses a two-agent pattern: an initializer agent sets up the project structure and feature list, while coding agents implement features one by one [5](#0-4)
+- Browser automation is implemented through MCP (Model Context Protocol) servers, specifically the playwright-mcp-server [6](#0-5)
+- The approach emphasizes "test like a human user" - no shortcuts through JavaScript evaluation or API-only testing [7](#0-6)
+
+### Citations
+
+**File:** autonomous-coding/prompts/coding_prompt.md (L46-68)
+```markdown
+### STEP 3: VERIFICATION TEST (CRITICAL!)
+
+**MANDATORY BEFORE NEW WORK:**
+
+The previous session may have introduced bugs. Before implementing anything
+new, you MUST run verification tests.
+
+Run 1-2 of the feature tests marked as `"passes": true` that are most core to the app's functionality to verify they still work.
+For example, if this were a chat app, you should perform a test that logs into the app, sends a message, and gets a response.
+
+**If you find ANY issues (functional or visual):**
+- Mark that feature as "passes": false immediately
+- Add issues to a list
+- Fix all issues BEFORE moving to new features
+- This includes UI bugs like:
+  * White-on-white text or poor contrast
+  * Random characters displayed
+  * Incorrect timestamps
+  * Layout issues or overflow
+  * Buttons too close together
+  * Missing hover states
+  * Console errors
+
+```
+
+**File:** autonomous-coding/prompts/coding_prompt.md (L84-104)
+```markdown
+### STEP 6: VERIFY WITH BROWSER AUTOMATION
+
+**CRITICAL:** You MUST verify features through the actual UI.
+
+Use browser automation tools:
+- Navigate to the app in a real browser
+- Interact like a human user (click, type, scroll)
+- Take screenshots at each step
+- Verify both functionality AND visual appearance
+
+**DO:**
+- Test through the UI with clicks and keyboard input
+- Take screenshots to verify visual appearance
+- Check for console errors in browser
+- Verify complete user workflows end-to-end
+
+**DON'T:**
+- Only test with curl commands (backend testing alone is insufficient)
+- Use JavaScript evaluation to bypass UI (no shortcuts)
+- Skip visual verification
+- Mark tests passing without thorough verification
+```
+
+**File:** autonomous-coding/prompts/coding_prompt.md (L106-127)
+```markdown
+### STEP 7: UPDATE feature_list.json (CAREFULLY!)
+
+**YOU CAN ONLY MODIFY ONE FIELD: "passes"**
+
+After thorough verification, change:
+```json
+"passes": false
+```
+to:
+```json
+"passes": true
+```
+
+**NEVER:**
+- Remove tests
+- Edit test descriptions
+- Modify test steps
+- Combine or consolidate tests
+- Reorder tests
+
+**ONLY CHANGE "passes" FIELD AFTER VERIFICATION WITH SCREENSHOTS.**
+
+```
+
+**File:** autonomous-coding/prompts/coding_prompt.md (L173-174)
+```markdown
+Test like a human user with mouse and keyboard. Don't take shortcuts by using JavaScript evaluation.
+Don't use the playwright "active tab" tool.
+```
+
+**File:** autonomous-coding/client.py (L18-27)
+```python
+# Playwright MCP tools for browser automation
+PLAYWRIGHT_TOOLS = [
+    "mcp__playwright__browser_navigate",
+    "mcp__playwright__browser_take_screenshot",
+    "mcp__playwright__browser_click",
+    "mcp__playwright__browser_fill_form",
+    "mcp__playwright__browser_select_option",
+    "mcp__playwright__browser_hover",
+    "mcp__playwright__browser_evaluate",
+]
+```
+
+**File:** autonomous-coding/client.py (L110-112)
+```python
+            mcp_servers={
+                "playwright": {"command": "npx", "args": ["@modelcontextprotocol/server-playwright"]}
+            },
+```
+
+**File:** autonomous-coding/README.md (L53-58)
+```markdown
+### Two-Agent Pattern
+
+1. **Initializer Agent (Session 1):** Reads `app_spec.txt`, creates `feature_list.json` with 200 test cases, sets up project structure, and initializes git.
+
+2. **Coding Agent (Sessions 2+):** Picks up where the previous session left off, implements features one by one, and marks them as passing in `feature_list.json`.
+
+```
